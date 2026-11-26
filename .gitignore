@@ -1,0 +1,6 @@
+
+*.db
+build/
+dist/
+nbproject/private/
+desktop.ini
