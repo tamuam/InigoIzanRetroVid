@@ -88,6 +88,4 @@ public class Alquiler {
     public String toString() {
         return "Alquiler{" + "id=" + id + ", socioInt=" + socioInt + ", peliculaId=" + peliculaId + ", fechaAlquiler=" + fechaAlquiler + ", fechaPrevista=" + fechaPrevista + ", fechaDevolucion=" + fechaDevolucion + '}';
     }
-      
-    
 }
