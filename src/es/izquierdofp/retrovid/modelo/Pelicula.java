@@ -21,6 +21,18 @@ public class Pelicula {
     public Pelicula() {
     }
 
+    public Pelicula(String titulo, String director, int anio, int formatoId, int generoId, int copias, String caratula) {
+        this.titulo = titulo;
+        this.director = director;
+        this.anio = anio;
+        this.formatoId = formatoId;
+        this.generoId = generoId;
+        this.copias = copias;
+        this.caratula = caratula;
+    }
+    
+     
+    
     public Pelicula(int id, String titulo, String director, int anio, int formatoId, int generoId, int copias, String caratula) {
         this.id = id;
         this.titulo = titulo;
@@ -103,6 +115,3 @@ public class Pelicula {
         
     
 }
-
-
-// id (int), titulo (String), director (String), anio (int), formatoId (int), generoId (int), copias (int), caratula (String)
