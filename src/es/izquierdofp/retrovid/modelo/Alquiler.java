@@ -10,7 +10,7 @@ package es.izquierdofp.retrovid.modelo;
  */
 public class Alquiler {
       private int id;
-      private int socioInt;
+      private int socioId;
       private int peliculaId;
       private String fechaAlquiler;
       private String fechaPrevista;
@@ -19,17 +19,17 @@ public class Alquiler {
     public Alquiler() {
     }
 
-    public Alquiler(int socioInt, int peliculaId, String fechaAlquiler, String fechaPrevista, String fechaDevolucion) {
-        this.socioInt = socioInt;
+    public Alquiler(int socioId, int peliculaId, String fechaAlquiler, String fechaPrevista, String fechaDevolucion) {
+        this.socioId = socioId;
         this.peliculaId = peliculaId;
         this.fechaAlquiler = fechaAlquiler;
         this.fechaPrevista = fechaPrevista;
         this.fechaDevolucion = fechaDevolucion;
     }
 
-    public Alquiler(int id, int socioInt, int peliculaId, String fechaAlquiler, String fechaPrevista, String fechaDevolucion) {
+    public Alquiler(int id, int socioId, int peliculaId, String fechaAlquiler, String fechaPrevista, String fechaDevolucion) {
         this.id = id;
-        this.socioInt = socioInt;
+        this.socioId = socioId;
         this.peliculaId = peliculaId;
         this.fechaAlquiler = fechaAlquiler;
         this.fechaPrevista = fechaPrevista;
@@ -44,12 +44,12 @@ public class Alquiler {
         this.id = id;
     }
 
-    public int getSocioInt() {
-        return socioInt;
+    public int getsocioId() {
+        return socioId;
     }
 
-    public void setSocioInt(int socioInt) {
-        this.socioInt = socioInt;
+    public void setsocioId(int socioId) {
+        this.socioId = socioId;
     }
 
     public int getPeliculaId() {
@@ -86,6 +86,6 @@ public class Alquiler {
 
     @Override
     public String toString() {
-        return "Alquiler{" + "id=" + id + ", socioInt=" + socioInt + ", peliculaId=" + peliculaId + ", fechaAlquiler=" + fechaAlquiler + ", fechaPrevista=" + fechaPrevista + ", fechaDevolucion=" + fechaDevolucion + '}';
+        return "Alquiler{" + "id=" + id + ", socioInt=" + socioId + ", peliculaId=" + peliculaId + ", fechaAlquiler=" + fechaAlquiler + ", fechaPrevista=" + fechaPrevista + ", fechaDevolucion=" + fechaDevolucion + '}';
     }
 }
