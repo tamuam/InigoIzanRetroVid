@@ -8,6 +8,7 @@ import es.izquierdofp.retrovid.modelo.Alquiler;
 import java.util.ArrayList;
 import java.util.List;
 import java.sql.*;
+import java.time.LocalDate;
 /**
  *
  * @author 2DAM
@@ -62,4 +63,43 @@ public class AlquilerDAO {
              }
             return objeto;
         }
+     
+    public int insertar(Alquiler a) {
+        int id = -1;
+        LocalDate fechaAlq = null;
+        LocalDate fechaPre = null;
+        if (!(a == null || a.getFechaPrevista()==null || a.getFechaAlquiler()==null)) {
+                fechaAlq = LocalDate.parse(a.getFechaAlquiler());
+                fechaPre = LocalDate.parse(a.getFechaPrevista());
+    
+            if (!(fechaPre.isBefore(fechaAlq))) {
+                String sql = "insert into alquiler (socio_id, pelicula_id, fecha_alquiler, fecha_prevista, fecha_devolucion) values (?, ?, ?, ?, ?)";
+                
+                try (
+                        Connection c = DatabaseManager.getConnection();
+                        PreparedStatement ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+                    ps.setInt(1, a.getSocioId());
+                    ps.setInt(2, a.getPeliculaId());
+                    ps.setString(3, a.getFechaAlquiler());
+                    ps.setString(4, a.getFechaPrevista());
+                    ps.setString(5, a.getFechaDevolucion());
+
+                    ps.executeUpdate();
+                    try (ResultSet rs = ps.getGeneratedKeys()) {
+                        while (rs.next()) {
+                            id = rs.getInt(1);
+                        }
+                        return id;
+                    }
+
+                } catch (Exception e) {
+                    return id;
+                }
+            } else {
+                return id;
+            }
+        } else {
+            return id;
+        }
+    }
 }

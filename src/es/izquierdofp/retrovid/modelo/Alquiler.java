@@ -10,7 +10,7 @@ package es.izquierdofp.retrovid.modelo;
  */
 public class Alquiler {
       private int id;
-      private int socioId;
+      private int SocioId;
       private int peliculaId;
       private String fechaAlquiler;
       private String fechaPrevista;
@@ -19,17 +19,17 @@ public class Alquiler {
     public Alquiler() {
     }
 
-    public Alquiler(int socioId, int peliculaId, String fechaAlquiler, String fechaPrevista, String fechaDevolucion) {
-        this.socioId = socioId;
+    public Alquiler(int SocioId, int peliculaId, String fechaAlquiler, String fechaPrevista, String fechaDevolucion) {
+        this.SocioId = SocioId;
         this.peliculaId = peliculaId;
         this.fechaAlquiler = fechaAlquiler;
         this.fechaPrevista = fechaPrevista;
         this.fechaDevolucion = fechaDevolucion;
     }
 
-    public Alquiler(int id, int socioId, int peliculaId, String fechaAlquiler, String fechaPrevista, String fechaDevolucion) {
+    public Alquiler(int id, int SocioId, int peliculaId, String fechaAlquiler, String fechaPrevista, String fechaDevolucion) {
         this.id = id;
-        this.socioId = socioId;
+        this.SocioId = SocioId;
         this.peliculaId = peliculaId;
         this.fechaAlquiler = fechaAlquiler;
         this.fechaPrevista = fechaPrevista;
@@ -44,12 +44,12 @@ public class Alquiler {
         this.id = id;
     }
 
-    public int getsocioId() {
-        return socioId;
+    public int getSocioId() {
+        return SocioId;
     }
 
     public void setsocioId(int socioId) {
-        this.socioId = socioId;
+        this.SocioId = socioId;
     }
 
     public int getPeliculaId() {
@@ -86,6 +86,6 @@ public class Alquiler {
 
     @Override
     public String toString() {
-        return "Alquiler{" + "id=" + id + ", socioInt=" + socioId + ", peliculaId=" + peliculaId + ", fechaAlquiler=" + fechaAlquiler + ", fechaPrevista=" + fechaPrevista + ", fechaDevolucion=" + fechaDevolucion + '}';
+        return "Alquiler{" + "id=" + id + ", socioInt=" + SocioId + ", peliculaId=" + peliculaId + ", fechaAlquiler=" + fechaAlquiler + ", fechaPrevista=" + fechaPrevista + ", fechaDevolucion=" + fechaDevolucion + '}';
     }
 }
