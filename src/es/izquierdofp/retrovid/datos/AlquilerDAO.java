@@ -102,4 +102,33 @@ public class AlquilerDAO {
             return id;
         }
     }
+    
+    public List<Alquiler> listarPorSocio(int socioId) {
+    List<Alquiler> lista = new ArrayList<>();
+    String sql = "SELECT * FROM alquiler WHERE socio_id = ? order by fecha_alquiler desc";
+
+    try (Connection c = DatabaseManager.getConnection();
+         PreparedStatement ps = c.prepareStatement(sql)) {
+
+        ps.setInt(1, socioId);
+
+        try (ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                int id = rs.getInt("id");
+                int idSocio = rs.getInt("socio_id");
+                int peliculaId = rs.getInt("pelicula_id");
+                String fechaAlquiler = rs.getString("fecha_alquiler");
+                String fechaPrevista = rs.getString("fecha_prevista");
+                String fechaDevolucion = rs.getString("fecha_devolucion");
+                Alquiler objeto = new Alquiler(id, idSocio, peliculaId, fechaAlquiler, fechaPrevista, fechaDevolucion);
+                lista.add(objeto);
+            }
+        }
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+
+    return lista;
+    }
 }
