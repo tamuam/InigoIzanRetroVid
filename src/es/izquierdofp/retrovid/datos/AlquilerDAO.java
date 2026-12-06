@@ -103,9 +103,38 @@ public class AlquilerDAO {
         }
     }
     
-    public List<Alquiler> listarPorSocio(int socioId) {
+    public List<Alquiler> listarPorPelicula(int peliculaId) {
     List<Alquiler> lista = new ArrayList<>();
-    String sql = "SELECT * FROM alquiler WHERE socio_id = ? order by fecha_alquiler desc";
+    String sql = "select * from alquiler where pelicula_id = ? order by fecha_alquiler desc";
+
+    try (Connection c = DatabaseManager.getConnection();
+         PreparedStatement ps = c.prepareStatement(sql)) {
+
+        ps.setInt(1, peliculaId);
+
+        try (ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                int id = rs.getInt("id");
+                int idSocio = rs.getInt("socio_id");
+                int peliculaId2 = rs.getInt("pelicula_id");
+                String fechaAlquiler = rs.getString("fecha_alquiler");
+                String fechaPrevista = rs.getString("fecha_prevista");
+                String fechaDevolucion = rs.getString("fecha_devolucion");
+                Alquiler objeto = new Alquiler(id, idSocio, peliculaId2, fechaAlquiler, fechaPrevista, fechaDevolucion);
+                lista.add(objeto);
+            }
+        }
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+
+    return lista;
+    }
+    
+     public List<Alquiler> listarPorSocio(int socioId) {
+    List<Alquiler> lista = new ArrayList<>();
+    String sql = "select * from alquiler where socio_id = ? order by fecha_alquiler desc";
 
     try (Connection c = DatabaseManager.getConnection();
          PreparedStatement ps = c.prepareStatement(sql)) {
@@ -130,5 +159,63 @@ public class AlquilerDAO {
     }
 
     return lista;
+    }
+     
+    public boolean devolver(int AlquilerId, String fecha) {
+        String sql = "update alquiler set fecha_devolucion = ? where id = ? and fecha_devolucion is null";
+
+    try (Connection c = DatabaseManager.getConnection();
+         PreparedStatement ps = c.prepareStatement(sql)) {
+
+        ps.setString(1, fecha);
+        ps.setInt(2, AlquilerId);
+
+        if (ps.executeUpdate() > 0) {
+            return true;
+        }
+        
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+        return false;
+        }
+         return false;
+    }
+    
+    public boolean actualizar(Alquiler a){
+        if (a == null) {
+            return false;
+        }
+        LocalDate fechaAlq = LocalDate.parse(a.getFechaAlquiler());
+        LocalDate fechaPre = LocalDate.parse(a.getFechaPrevista());
+        
+        if (fechaPre.isBefore(fechaAlq)) {
+            return false;
+        }
+        
+        String sql = "update alquiler set socio_id = ?, pelicula_id = ?, fecha_alquiler = ?, fecha_prevista = ?, fecha_devolucion = ? where id = ?";
+        
+        try (Connection c = DatabaseManager.getConnection();
+         PreparedStatement ps = c.prepareStatement(sql)) {
+
+        ps.setInt(1, a.getSocioId());
+        ps.setInt(2, a.getPeliculaId());
+        ps.setString(3, a.getFechaAlquiler());
+        ps.setString(4, a.getFechaPrevista());
+        ps.setString(5, a.getFechaDevolucion());
+        ps.setInt(6, a.getId());
+        
+
+        if (ps.executeUpdate() > 0) {
+            return true;
+        }
+        
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+        return false;
+        }
+         return false;
+        
     }
 }
