@@ -132,7 +132,7 @@ public class AlquilerDAO {
     return lista;
     }
     
-     public List<Alquiler> listarPorSocio(int socioId) {
+    public List<Alquiler> listarPorSocio(int socioId) {
     List<Alquiler> lista = new ArrayList<>();
     String sql = "select * from alquiler where socio_id = ? order by fecha_alquiler desc";
 
@@ -217,5 +217,38 @@ public class AlquilerDAO {
         }
          return false;
         
+    }
+    
+    public int contar() {
+    int contador =  0;
+    String sql = "select count(id) as total from alquiler";
+
+    try (Connection c = DatabaseManager.getConnection();
+         PreparedStatement ps = c.prepareStatement(sql)) {
+        try (ResultSet rs = ps.executeQuery()) {
+            if (rs.next()) {
+                contador = rs.getInt("total");
+            }
+        }
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+
+    return contador;
+    }
+    
+    public boolean eliminar(int id) {
+    String sql = "delete from alquiler where id = ?";
+    try (Connection c = DatabaseManager.getConnection();
+         PreparedStatement ps = c.prepareStatement(sql)) {
+
+        ps.setInt(1, id);
+        return ps.executeUpdate() > 0;
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+        return false;
+        }
     }
 }
