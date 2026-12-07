@@ -7,7 +7,9 @@ import es.izquierdofp.retrovid.modelo.Alquiler;
 import java.sql.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  *
@@ -17,7 +19,7 @@ public class EstadisticasDAO {
     
     public int alquileresActivos() {
     int contador =  0;
-    String sql = "select count(id) as total from alquiler where fecha_devolucion is null";
+    String sql = "select count(*) as total from alquiler where fecha_devolucion is null";
 
     try (Connection c = DatabaseManager.getConnection();
          PreparedStatement ps = c.prepareStatement(sql)) {
@@ -36,8 +38,12 @@ public class EstadisticasDAO {
     
     public int retrasados(String hoy) {
     int contador = 0;
-    LocalDate.parse(hoy);
-    String sql = "select count(*)as total from alquiler where fecha_devolucion is null and fecha_prevista < ?";
+        try {
+            LocalDate.parse(hoy);
+        } catch (Exception e) {
+            return contador;
+        }
+    String sql = "select count(*) as total from alquiler where fecha_devolucion is null and fecha_prevista < ?";
 
     try (Connection c = DatabaseManager.getConnection();
          PreparedStatement ps = c.prepareStatement(sql)) {
@@ -55,5 +61,28 @@ public class EstadisticasDAO {
     }
 
     return contador;
+    }
+    
+    public Map<String, Integer> topPeliculas(int i) {
+        Map<String, Integer> lista = new LinkedHashMap<>();
+        
+        String sql = "select p.titulo, count(*) as total from pelicula p join alquiler a on p.id = a.pelicula_id group by p.titulo order by total desc limit ?";
+    
+        try (Connection c = DatabaseManager.getConnection();
+         PreparedStatement ps = c.prepareStatement(sql)) {
+
+        ps.setInt(1, i);
+        
+        try (ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                String titulo = rs.getString("titulo");
+                int total = rs.getInt("total");
+                lista.put(titulo, total);
+            }
+        }
+    }catch (SQLException e) {
+        e.printStackTrace();
+    }
+    return lista;
     }
 }
