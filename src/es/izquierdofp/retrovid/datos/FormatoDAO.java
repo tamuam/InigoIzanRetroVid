@@ -8,6 +8,7 @@ import es.izquierdofp.retrovid.modelo.Formato;
 import java.util.ArrayList;
 import java.util.*;
 import java.sql.*;
+
 /**
  *
  * @author 2DAM
@@ -16,7 +17,7 @@ public class FormatoDAO {
     
     public List<Formato> listar(){
         List<Formato> lista = new ArrayList<>();
-        String sql = "select id, nombre from formato order by id ASC";
+        String sql = "select id, nombre from formato order by id asc";
         
         try (Connection c = DatabaseManager.getConnection();
              PreparedStatement ps = c.prepareStatement(sql);
@@ -76,9 +77,69 @@ public class FormatoDAO {
                                 objeto.setId(id);
                             }
                         }
-                    }else{return -1;}
+                    }
                 } catch (Exception e) {
+                    return id;
            }
         return id;
+    }
+    
+    public int contar() {
+    int contador =  0;
+    String sql = "select count(id) as total from formato";
+
+    try (Connection c = DatabaseManager.getConnection();
+         PreparedStatement ps = c.prepareStatement(sql)) {
+        try (ResultSet rs = ps.executeQuery()) {
+            if (rs.next()) {
+                contador = rs.getInt("total");
+            }
+        }
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+
+    return contador;
+    }
+    
+    public boolean eliminar(int id) {
+    String sql = "delete from formato where id = ?";
+    try (Connection c = DatabaseManager.getConnection();
+         PreparedStatement ps = c.prepareStatement(sql)) {
+
+        ps.setInt(1, id);
+        return ps.executeUpdate() > 0;
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+        return false;
+        }
+    }
+    
+    public boolean actualizar(Formato a){
+        if (a == null) {
+            return false;
+        }
+        
+        String sql = "update formato set nombre = ? where id = ?";
+        
+        try (Connection c = DatabaseManager.getConnection();
+         PreparedStatement ps = c.prepareStatement(sql)) {
+
+        ps.setString(1, a.getNombre());
+        ps.setInt(2, a.getId());
+
+       
+        if (ps.executeUpdate() > 0) {
+            return true;
+        }
+       
+    } catch (SQLException e) {
+        e.printStackTrace();
+        return false;
+        }
+         return false;
+        
     }
 }
