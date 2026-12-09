@@ -35,6 +35,14 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         txtBuscarSocios = new javax.swing.JTextField();
         jScrollPane1 = new javax.swing.JScrollPane();
         tablaSocios = new javax.swing.JTable();
+        panelPeliculas = new javax.swing.JPanel();
+        panelBuscarPeliculas = new javax.swing.JPanel();
+        jLabel2 = new javax.swing.JLabel();
+        txtBuscarPeliculas = new javax.swing.JTextField();
+        splitPeliculas = new javax.swing.JSplitPane();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
+        panelDetalle = new javax.swing.JPanel();
         panelEstadisticas = new javax.swing.JPanel();
         lblTotal = new javax.swing.JLabel();
         lblActivos = new javax.swing.JLabel();
@@ -73,6 +81,40 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         panelSocios.add(jScrollPane1, java.awt.BorderLayout.CENTER);
 
         pestanas.addTab("Socios", panelSocios);
+
+        panelPeliculas.setLayout(new java.awt.BorderLayout());
+
+        jLabel2.setText("Buscar:");
+        panelBuscarPeliculas.add(jLabel2);
+
+        txtBuscarPeliculas.setColumns(25);
+        panelBuscarPeliculas.add(txtBuscarPeliculas);
+
+        panelPeliculas.add(panelBuscarPeliculas, java.awt.BorderLayout.NORTH);
+
+        splitPeliculas.setOrientation(javax.swing.JSplitPane.VERTICAL_SPLIT);
+
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jScrollPane2.setViewportView(jTable1);
+
+        splitPeliculas.setLeftComponent(jScrollPane2);
+
+        panelDetalle.setLayout(new java.awt.BorderLayout());
+        splitPeliculas.setRightComponent(panelDetalle);
+
+        panelPeliculas.add(splitPeliculas, java.awt.BorderLayout.CENTER);
+
+        pestanas.addTab("Peliculas", panelPeliculas);
 
         getContentPane().add(pestanas, java.awt.BorderLayout.CENTER);
 
@@ -123,15 +165,23 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JTable jTable1;
     private javax.swing.JLabel lblActivos;
     private javax.swing.JLabel lblRetrasados;
     private javax.swing.JLabel lblTotal;
+    private javax.swing.JPanel panelBuscarPeliculas;
     private javax.swing.JPanel panelBuscarSocios;
+    private javax.swing.JPanel panelDetalle;
     private javax.swing.JPanel panelEstadisticas;
+    private javax.swing.JPanel panelPeliculas;
     private javax.swing.JPanel panelSocios;
     private javax.swing.JTabbedPane pestanas;
+    private javax.swing.JSplitPane splitPeliculas;
     private javax.swing.JTable tablaSocios;
+    private javax.swing.JTextField txtBuscarPeliculas;
     private javax.swing.JTextField txtBuscarSocios;
     // End of variables declaration//GEN-END:variables
 }
