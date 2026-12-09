@@ -30,12 +30,47 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         pestanas = new javax.swing.JTabbedPane();
         panelSocios = new javax.swing.JPanel();
+        panelBuscarSocios = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        txtBuscarSocios = new javax.swing.JTextField();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tablaSocios = new javax.swing.JTable();
         panelEstadisticas = new javax.swing.JPanel();
         lblTotal = new javax.swing.JLabel();
         lblActivos = new javax.swing.JLabel();
         lblRetrasados = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        panelSocios.setLayout(new java.awt.BorderLayout());
+
+        panelBuscarSocios.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+
+        jLabel1.setText("Buscar:");
+        panelBuscarSocios.add(jLabel1);
+
+        txtBuscarSocios.setColumns(25);
+        txtBuscarSocios.addActionListener(this::txtBuscarSociosActionPerformed);
+        panelBuscarSocios.add(txtBuscarSocios);
+
+        panelSocios.add(panelBuscarSocios, java.awt.BorderLayout.NORTH);
+
+        tablaSocios.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        tablaSocios.setRowHeight(26);
+        tablaSocios.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        jScrollPane1.setViewportView(tablaSocios);
+
+        panelSocios.add(jScrollPane1, java.awt.BorderLayout.CENTER);
 
         pestanas.addTab("Socios", panelSocios);
 
@@ -56,6 +91,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void txtBuscarSociosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtBuscarSociosActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtBuscarSociosActionPerformed
 
     /**
      * @param args the command line arguments
@@ -83,11 +122,16 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblActivos;
     private javax.swing.JLabel lblRetrasados;
     private javax.swing.JLabel lblTotal;
+    private javax.swing.JPanel panelBuscarSocios;
     private javax.swing.JPanel panelEstadisticas;
     private javax.swing.JPanel panelSocios;
     private javax.swing.JTabbedPane pestanas;
+    private javax.swing.JTable tablaSocios;
+    private javax.swing.JTextField txtBuscarSocios;
     // End of variables declaration//GEN-END:variables
 }
