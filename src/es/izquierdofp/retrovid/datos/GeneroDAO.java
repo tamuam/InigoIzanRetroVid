@@ -126,7 +126,7 @@ public class GeneroDAO {
         
     }
     
-     public int contar() {
+    public int contar() {
     int contador =  0;
     String sql = "select count(id) as total from genero";
 
