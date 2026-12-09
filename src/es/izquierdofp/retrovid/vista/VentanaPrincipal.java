@@ -47,9 +47,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         jScrollPane3 = new javax.swing.JScrollPane();
         tablaValoraciones = new javax.swing.JTable();
         panelBotonesValoracion = new javax.swing.JPanel();
-        btnAnyadirValoracion = new javax.swing.JLabel();
-        btnEditarValoracion = new javax.swing.JLabel();
-        btnQuitarValoracion = new javax.swing.JLabel();
+        btnAnadirValoracion = new javax.swing.JButton();
+        btnEditarValoracion = new javax.swing.JButton();
+        btnQuitarValoracion = new javax.swing.JButton();
         panelEstadisticas = new javax.swing.JPanel();
         lblTotal = new javax.swing.JLabel();
         lblActivos = new javax.swing.JLabel();
@@ -143,8 +143,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         panelBotonesValoracion.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT));
 
-        btnAnyadirValoracion.setText("Añadir");
-        panelBotonesValoracion.add(btnAnyadirValoracion);
+        btnAnadirValoracion.setText("Añadir");
+        panelBotonesValoracion.add(btnAnadirValoracion);
 
         btnEditarValoracion.setText("Editar");
         panelBotonesValoracion.add(btnEditarValoracion);
@@ -209,9 +209,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JProgressBar barMedia;
-    private javax.swing.JLabel btnAnyadirValoracion;
-    private javax.swing.JLabel btnEditarValoracion;
-    private javax.swing.JLabel btnQuitarValoracion;
+    private javax.swing.JButton btnAnadirValoracion;
+    private javax.swing.JButton btnEditarValoracion;
+    private javax.swing.JButton btnQuitarValoracion;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JScrollPane jScrollPane1;

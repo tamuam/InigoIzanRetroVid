@@ -224,17 +224,17 @@
                         <Property name="alignment" type="int" value="2"/>
                       </Layout>
                       <SubComponents>
-                        <Component class="javax.swing.JLabel" name="btnAnyadirValoracion">
+                        <Component class="javax.swing.JButton" name="btnAnadirValoracion">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="A&#xf1;adir"/>
                           </Properties>
                         </Component>
-                        <Component class="javax.swing.JLabel" name="btnEditarValoracion">
+                        <Component class="javax.swing.JButton" name="btnEditarValoracion">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Editar"/>
                           </Properties>
                         </Component>
-                        <Component class="javax.swing.JLabel" name="btnQuitarValoracion">
+                        <Component class="javax.swing.JButton" name="btnQuitarValoracion">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Quitar"/>
                           </Properties>
