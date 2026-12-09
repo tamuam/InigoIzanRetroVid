@@ -91,6 +91,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         panelPeliculas.setLayout(new java.awt.BorderLayout());
 
+        panelBuscarPeliculas.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+
         jLabel2.setText("Buscar:");
         panelBuscarPeliculas.add(jLabel2);
 
