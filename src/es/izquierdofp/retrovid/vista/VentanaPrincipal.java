@@ -41,8 +41,15 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         txtBuscarPeliculas = new javax.swing.JTextField();
         splitPeliculas = new javax.swing.JSplitPane();
         jScrollPane2 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tablaPeliculas = new javax.swing.JTable();
         panelDetalle = new javax.swing.JPanel();
+        barMedia = new javax.swing.JProgressBar();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        tablaValoraciones = new javax.swing.JTable();
+        panelBotonesValoracion = new javax.swing.JPanel();
+        btnAnyadirValoracion = new javax.swing.JLabel();
+        btnEditarValoracion = new javax.swing.JLabel();
+        btnQuitarValoracion = new javax.swing.JLabel();
         panelEstadisticas = new javax.swing.JPanel();
         lblTotal = new javax.swing.JLabel();
         lblActivos = new javax.swing.JLabel();
@@ -94,7 +101,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         splitPeliculas.setOrientation(javax.swing.JSplitPane.VERTICAL_SPLIT);
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tablaPeliculas.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -105,16 +112,53 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
-        jScrollPane2.setViewportView(jTable1);
+        tablaPeliculas.setRowHeight(26);
+        tablaPeliculas.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        jScrollPane2.setViewportView(tablaPeliculas);
 
         splitPeliculas.setLeftComponent(jScrollPane2);
 
         panelDetalle.setLayout(new java.awt.BorderLayout());
+
+        barMedia.setMaximum(50);
+        barMedia.setStringPainted(true);
+        panelDetalle.add(barMedia, java.awt.BorderLayout.NORTH);
+
+        tablaValoraciones.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        tablaValoraciones.setRowHeight(26);
+        tablaValoraciones.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        jScrollPane3.setViewportView(tablaValoraciones);
+
+        panelDetalle.add(jScrollPane3, java.awt.BorderLayout.CENTER);
+
+        panelBotonesValoracion.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT));
+
+        btnAnyadirValoracion.setText("Añadir");
+        panelBotonesValoracion.add(btnAnyadirValoracion);
+
+        btnEditarValoracion.setText("Editar");
+        panelBotonesValoracion.add(btnEditarValoracion);
+
+        btnQuitarValoracion.setText("Quitar");
+        panelBotonesValoracion.add(btnQuitarValoracion);
+
+        panelDetalle.add(panelBotonesValoracion, java.awt.BorderLayout.SOUTH);
+
         splitPeliculas.setRightComponent(panelDetalle);
 
         panelPeliculas.add(splitPeliculas, java.awt.BorderLayout.CENTER);
 
-        pestanas.addTab("Peliculas", panelPeliculas);
+        pestanas.addTab("Películas", panelPeliculas);
 
         getContentPane().add(pestanas, java.awt.BorderLayout.CENTER);
 
@@ -164,14 +208,19 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JProgressBar barMedia;
+    private javax.swing.JLabel btnAnyadirValoracion;
+    private javax.swing.JLabel btnEditarValoracion;
+    private javax.swing.JLabel btnQuitarValoracion;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JTable jTable1;
+    private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JLabel lblActivos;
     private javax.swing.JLabel lblRetrasados;
     private javax.swing.JLabel lblTotal;
+    private javax.swing.JPanel panelBotonesValoracion;
     private javax.swing.JPanel panelBuscarPeliculas;
     private javax.swing.JPanel panelBuscarSocios;
     private javax.swing.JPanel panelDetalle;
@@ -180,7 +229,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JPanel panelSocios;
     private javax.swing.JTabbedPane pestanas;
     private javax.swing.JSplitPane splitPeliculas;
+    private javax.swing.JTable tablaPeliculas;
     private javax.swing.JTable tablaSocios;
+    private javax.swing.JTable tablaValoraciones;
     private javax.swing.JTextField txtBuscarPeliculas;
     private javax.swing.JTextField txtBuscarSocios;
     // End of variables declaration//GEN-END:variables
