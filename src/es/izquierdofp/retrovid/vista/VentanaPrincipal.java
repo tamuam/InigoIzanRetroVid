@@ -28,18 +28,31 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        pestanas = new javax.swing.JTabbedPane();
+        panelSocios = new javax.swing.JPanel();
+        panelEstadisticas = new javax.swing.JPanel();
+        lblTotal = new javax.swing.JLabel();
+        lblActivos = new javax.swing.JLabel();
+        lblRetrasados = new javax.swing.JLabel();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
-        );
+        pestanas.addTab("Socios", panelSocios);
+
+        getContentPane().add(pestanas, java.awt.BorderLayout.CENTER);
+
+        panelEstadisticas.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+
+        lblTotal.setText(" Alquileres: 0");
+        panelEstadisticas.add(lblTotal);
+
+        lblActivos.setText(" | Activos: 0");
+        panelEstadisticas.add(lblActivos);
+
+        lblRetrasados.setText("| Retrasados: 0");
+        panelEstadisticas.add(lblRetrasados);
+
+        getContentPane().add(panelEstadisticas, java.awt.BorderLayout.SOUTH);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -70,5 +83,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel lblActivos;
+    private javax.swing.JLabel lblRetrasados;
+    private javax.swing.JLabel lblTotal;
+    private javax.swing.JPanel panelEstadisticas;
+    private javax.swing.JPanel panelSocios;
+    private javax.swing.JTabbedPane pestanas;
     // End of variables declaration//GEN-END:variables
 }
