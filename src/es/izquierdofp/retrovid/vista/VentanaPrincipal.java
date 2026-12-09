@@ -28,6 +28,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        popupTabla = new javax.swing.JPopupMenu();
+        popNuevo = new javax.swing.JMenuItem();
+        popEditar = new javax.swing.JMenuItem();
+        jSeparator3 = new javax.swing.JPopupMenu.Separator();
+        popEliminar = new javax.swing.JMenuItem();
         pestanas = new javax.swing.JTabbedPane();
         panelSocios = new javax.swing.JPanel();
         panelBuscarSocios = new javax.swing.JPanel();
@@ -73,6 +78,16 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         mniTemaOscuro = new javax.swing.JMenuItem();
         mnAyuda = new javax.swing.JMenu();
         mniAcercaDe = new javax.swing.JMenuItem();
+
+        popNuevo.setText("Nuevo...");
+        popupTabla.add(popNuevo);
+
+        popEditar.setText("Editar...");
+        popupTabla.add(popEditar);
+        popupTabla.add(jSeparator3);
+
+        popEliminar.setText("Eliminar");
+        popupTabla.add(popEliminar);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -314,6 +329,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane4;
     private javax.swing.JPopupMenu.Separator jSeparator1;
     private javax.swing.JPopupMenu.Separator jSeparator2;
+    private javax.swing.JPopupMenu.Separator jSeparator3;
     private javax.swing.JLabel lblActivos;
     private javax.swing.JLabel lblRetrasados;
     private javax.swing.JLabel lblTotal;
@@ -339,6 +355,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JPanel panelPeliculas;
     private javax.swing.JPanel panelSocios;
     private javax.swing.JTabbedPane pestanas;
+    private javax.swing.JMenuItem popEditar;
+    private javax.swing.JMenuItem popEliminar;
+    private javax.swing.JMenuItem popNuevo;
+    private javax.swing.JPopupMenu popupTabla;
     private javax.swing.JSplitPane splitPeliculas;
     private javax.swing.JTable tablaAlquileres;
     private javax.swing.JTable tablaPeliculas;
