@@ -50,6 +50,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         btnAnadirValoracion = new javax.swing.JButton();
         btnEditarValoracion = new javax.swing.JButton();
         btnQuitarValoracion = new javax.swing.JButton();
+        panelAlquileres = new javax.swing.JPanel();
+        jScrollPane4 = new javax.swing.JScrollPane();
+        tablaAlquileres = new javax.swing.JTable();
         panelEstadisticas = new javax.swing.JPanel();
         lblTotal = new javax.swing.JLabel();
         lblActivos = new javax.swing.JLabel();
@@ -162,6 +165,27 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         pestanas.addTab("Películas", panelPeliculas);
 
+        panelAlquileres.setLayout(new java.awt.BorderLayout());
+
+        tablaAlquileres.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        tablaAlquileres.setRowHeight(26);
+        tablaAlquileres.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        jScrollPane4.setViewportView(tablaAlquileres);
+
+        panelAlquileres.add(jScrollPane4, java.awt.BorderLayout.CENTER);
+
+        pestanas.addTab("Alquileres", panelAlquileres);
+
         getContentPane().add(pestanas, java.awt.BorderLayout.CENTER);
 
         panelEstadisticas.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
@@ -219,9 +243,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JScrollPane jScrollPane4;
     private javax.swing.JLabel lblActivos;
     private javax.swing.JLabel lblRetrasados;
     private javax.swing.JLabel lblTotal;
+    private javax.swing.JPanel panelAlquileres;
     private javax.swing.JPanel panelBotonesValoracion;
     private javax.swing.JPanel panelBuscarPeliculas;
     private javax.swing.JPanel panelBuscarSocios;
@@ -231,6 +257,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JPanel panelSocios;
     private javax.swing.JTabbedPane pestanas;
     private javax.swing.JSplitPane splitPeliculas;
+    private javax.swing.JTable tablaAlquileres;
     private javax.swing.JTable tablaPeliculas;
     private javax.swing.JTable tablaSocios;
     private javax.swing.JTable tablaValoraciones;
