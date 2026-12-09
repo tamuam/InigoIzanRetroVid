@@ -57,6 +57,22 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         lblTotal = new javax.swing.JLabel();
         lblActivos = new javax.swing.JLabel();
         lblRetrasados = new javax.swing.JLabel();
+        jMenuBar1 = new javax.swing.JMenuBar();
+        mnArchivo = new javax.swing.JMenu();
+        mniExportar = new javax.swing.JMenuItem();
+        jSeparator1 = new javax.swing.JPopupMenu.Separator();
+        mniSalir = new javax.swing.JMenuItem();
+        mnEdicion = new javax.swing.JMenu();
+        mniNuevo = new javax.swing.JMenuItem();
+        mniEditar = new javax.swing.JMenuItem();
+        mniEliminar = new javax.swing.JMenuItem();
+        jSeparator2 = new javax.swing.JPopupMenu.Separator();
+        mniCatalogos = new javax.swing.JMenuItem();
+        mnVer = new javax.swing.JMenu();
+        mniTemaClaro = new javax.swing.JMenuItem();
+        mniTemaOscuro = new javax.swing.JMenuItem();
+        mnAyuda = new javax.swing.JMenu();
+        mniAcercaDe = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -201,6 +217,57 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         getContentPane().add(panelEstadisticas, java.awt.BorderLayout.SOUTH);
 
+        mnArchivo.setText("Archivo");
+
+        mniExportar.setText("Exportar CSV…");
+        mnArchivo.add(mniExportar);
+        mnArchivo.add(jSeparator1);
+
+        mniSalir.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_Q, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniSalir.setText("Salir");
+        mnArchivo.add(mniSalir);
+
+        jMenuBar1.add(mnArchivo);
+
+        mnEdicion.setText("Edición");
+
+        mniNuevo.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_N, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniNuevo.setText("Nuevo…");
+        mnEdicion.add(mniNuevo);
+
+        mniEditar.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_E, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniEditar.setText("Editar…");
+        mnEdicion.add(mniEditar);
+
+        mniEliminar.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_DELETE, 0));
+        mniEliminar.setText("Eliminar");
+        mnEdicion.add(mniEliminar);
+        mnEdicion.add(jSeparator2);
+
+        mniCatalogos.setText("Catálogos...");
+        mnEdicion.add(mniCatalogos);
+
+        jMenuBar1.add(mnEdicion);
+
+        mnVer.setText("Ver");
+
+        mniTemaClaro.setText("Tema claro");
+        mnVer.add(mniTemaClaro);
+
+        mniTemaOscuro.setText("Tema oscuro");
+        mnVer.add(mniTemaOscuro);
+
+        jMenuBar1.add(mnVer);
+
+        mnAyuda.setText("Ayuda");
+
+        mniAcercaDe.setText("Acerca de…");
+        mnAyuda.add(mniAcercaDe);
+
+        jMenuBar1.add(mnAyuda);
+
+        setJMenuBar(jMenuBar1);
+
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
@@ -240,13 +307,29 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JButton btnQuitarValoracion;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
+    private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JScrollPane jScrollPane4;
+    private javax.swing.JPopupMenu.Separator jSeparator1;
+    private javax.swing.JPopupMenu.Separator jSeparator2;
     private javax.swing.JLabel lblActivos;
     private javax.swing.JLabel lblRetrasados;
     private javax.swing.JLabel lblTotal;
+    private javax.swing.JMenu mnArchivo;
+    private javax.swing.JMenu mnAyuda;
+    private javax.swing.JMenu mnEdicion;
+    private javax.swing.JMenu mnVer;
+    private javax.swing.JMenuItem mniAcercaDe;
+    private javax.swing.JMenuItem mniCatalogos;
+    private javax.swing.JMenuItem mniEditar;
+    private javax.swing.JMenuItem mniEliminar;
+    private javax.swing.JMenuItem mniExportar;
+    private javax.swing.JMenuItem mniNuevo;
+    private javax.swing.JMenuItem mniSalir;
+    private javax.swing.JMenuItem mniTemaClaro;
+    private javax.swing.JMenuItem mniTemaOscuro;
     private javax.swing.JPanel panelAlquileres;
     private javax.swing.JPanel panelBotonesValoracion;
     private javax.swing.JPanel panelBuscarPeliculas;
