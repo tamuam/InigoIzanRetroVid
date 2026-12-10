@@ -20,6 +20,7 @@ import es.izquierdofp.retrovid.datos.EstadisticasDAO;
 import es.izquierdofp.retrovid.modelo.Pelicula;
 import java.time.LocalDate;
 import javax.swing.JOptionPane;
+import javax.swing.JTable;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 
@@ -48,6 +49,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     public VentanaPrincipal() {
         initComponents();
         configurarTablas(); 
+        configurarPopUp();
           cargarDatos(); 
              setLocationRelativeTo(null);
     }
@@ -65,6 +67,22 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         tablaAlquileres.setModel(modeloAlquileres);
         tablaAlquileres.setAutoCreateRowSorter(true);
     }
+    private void configurarPopUp(){
+        JTable[]tablas ={tablaSocios,tablaPeliculas,tablaAlquileres};
+        for(JTable t: tablas){
+            t.setComponentPopupMenu(popupTabla);
+            t.addMouseListener(new java.awt.event.MouseAdapter() {
+                @Override
+                public void mousePressed(java.awt.event.MouseEvent e){
+                    int fila = t.rowAtPoint(e.getPoint());
+                    if (fila>=0) {
+                        t.setRowSelectionInterval(fila, fila);
+                    }
+                }
+            });
+        }
+    }
+    
     
     private void cargarDatos(){
         modeloSocios.setSocios(socioDAO.listar());
@@ -114,6 +132,13 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "no se pudo cambiar el tema: "+ e.getMessage());
         }
+    }
+    private JTable tablaActiva(){
+        return switch(pestanas.getSelectedIndex()){
+            case 0-> tablaSocios;
+            case 1-> tablaPeliculas;
+            default -> tablaAlquileres;
+        };
     }
     /**
      * This method is called from within the constructor to initialize the form.
