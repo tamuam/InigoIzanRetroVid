@@ -3,6 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package es.izquierdofp.retrovid.vista;
+import es.izquierdofp.retrovid.datos.SocioDAO;
+import java.util.ArrayList;
 
 /**
  *
@@ -11,14 +13,27 @@ package es.izquierdofp.retrovid.vista;
 public class VentanaPrincipal extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaPrincipal.class.getName());
-
+    private final SocioDAO socioDAO = new SocioDAO();
+    private SociosTableModel modeloSocios;
     /**
      * Creates new form VentanaPrincipal
      */
     public VentanaPrincipal() {
         initComponents();
+        configurarTablas(); 
+          cargarDatos(); 
+             setLocationRelativeTo(null);
     }
 
+    private void configurarTablas(){
+        modeloSocios = new SociosTableModel(new java.util.ArrayList<>());
+        tablaSocios.setModel(modeloSocios);
+        tablaSocios.setAutoCreateRowSorter(true);  
+    }
+    
+    private void cargarDatos(){
+        modeloSocios.setSocios(socioDAO.listar());
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
