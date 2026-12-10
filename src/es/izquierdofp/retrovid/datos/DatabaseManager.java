@@ -79,7 +79,8 @@ public class DatabaseManager {
          
         try (Connection c = getConnection();
             Statement st = c.createStatement()){
-        if (hayDatos(c) == true) {
+        if (!(hayDatos(c))) {
+            
                 insertarDatos(st);
             }
         } catch (SQLException ex) {
