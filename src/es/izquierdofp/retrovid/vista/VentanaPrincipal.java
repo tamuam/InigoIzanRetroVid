@@ -18,11 +18,16 @@ import es.izquierdofp.retrovid.modelo.Socio;
 import es.izquierdofp.retrovid.datos.AlquilerDAO;
 import es.izquierdofp.retrovid.datos.EstadisticasDAO;
 import es.izquierdofp.retrovid.modelo.Pelicula;
+import java.io.File;
+import java.io.PrintWriter;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
+import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 /**
  *
@@ -187,6 +192,40 @@ public class VentanaPrincipal extends javax.swing.JFrame {
              JOptionPane.showMessageDialog(this, "No se pudo eliminar.", "error",JOptionPane.ERROR_MESSAGE);
          }
          cargarDatos();
+     }
+     private void exportarCSV(){
+         JTable tabla = tablaActiva();
+         JFileChooser fc = new JFileChooser();
+         fc.setDialogTitle("Exportar a CSV");
+         fc.setFileFilter(new FileNameExtensionFilter("ARchivos CSV (*.csv)","csv"));
+         if (fc.showSaveDialog(this)!=JFileChooser.APPROVE_OPTION) {
+             return;
+         }
+         File archivo = fc.getSelectedFile();
+         if (!archivo.getName().toLowerCase().endsWith(".csv")) {
+             archivo = new File(archivo.getParentFile(), archivo.getName() + ".csv");
+         }
+         try (PrintWriter pw = new PrintWriter(archivo,StandardCharsets.UTF_8)){
+             for (int i = 0; i < tabla.getColumnCount(); i++) {
+                 if (i>0)pw.print(";");
+                 pw.print(tabla.getColumn(i));
+             }
+             pw.println();
+             for (int i = 0; i < tabla.getRowCount(); i++) {
+                 for (int j = 0; j < tabla.getColumnCount(); j++) {
+                     if(j>0)pw.print(";");
+                     Object valor = tabla.getValueAt(i, j);
+                     pw.print(valor== null ? "": valor.toString().replace(";", ","));
+                 }
+                 
+                 pw.println();
+             }
+             JOptionPane.showMessageDialog(this, "Exportado en " + archivo.getName());
+         } catch (Exception e) {
+              JOptionPane.showMessageDialog(this, "Error al exportar: " + e.getMessage(),
+                     "Error", JOptionPane.ERROR_MESSAGE);
+         }
+         
      }
     
     /**
@@ -406,6 +445,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         getContentPane().add(panelEstadisticas, java.awt.BorderLayout.SOUTH);
 
         mnArchivo.setText("Archivo");
+        mnArchivo.addActionListener(this::mnArchivoActionPerformed);
 
         mniExportar.setText("Exportar CSV…");
         mnArchivo.add(mniExportar);
@@ -492,6 +532,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private void mniEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniEliminarActionPerformed
    eliminarSeleccionado();
     }//GEN-LAST:event_mniEliminarActionPerformed
+
+    private void mnArchivoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mnArchivoActionPerformed
+  exportarCSV();
+    }//GEN-LAST:event_mnArchivoActionPerformed
 
     /**
      * @param args the command line arguments
