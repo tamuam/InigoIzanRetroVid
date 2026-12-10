@@ -13,6 +13,8 @@ import java.util.HashMap;
 import java.util.Map;
 import es.izquierdofp.retrovid.datos.ValoracionDAO;
 import es.izquierdofp.retrovid.modelo.Socio;
+import es.izquierdofp.retrovid.datos.AlquilerDAO;
+import es.izquierdofp.retrovid.modelo.Pelicula;
 
 /**
  *
@@ -29,6 +31,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private PeliculasTableModel modeloPeliculas;
     private final ValoracionDAO valoracionDAO = new ValoracionDAO();
     private ValoracionesTableModel modeloValoraciones;
+    private AlquilerDAO alquilerDAO = new AlquilerDAO();
+    private AlquileresTableModel modeloAlquileres;
+    
     /**
      * Creates new form VentanaPrincipal
      */
@@ -48,6 +53,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         tablaPeliculas.setAutoCreateRowSorter(true);
         modeloValoraciones = new ValoracionesTableModel(new java.util.ArrayList<>());
         tablaValoraciones.setModel(modeloValoraciones);
+        modeloAlquileres = new AlquileresTableModel(new java.util.ArrayList<>());
+        tablaAlquileres.setModel(modeloAlquileres);
+        tablaAlquileres.setAutoCreateRowSorter(true);
     }
     
     private void cargarDatos(){
@@ -68,6 +76,12 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             mapaSocios.put(s.getId(), s.getNombre());
         }
         modeloValoraciones.setSocios(mapaSocios);
+          Map<Integer,String>mapaPeliculas = new HashMap<>();
+          for(Pelicula p: peliculaDAO.listar()){
+              mapaPeliculas.put(p.getId(), p.getTitulo());
+          }
+         modeloAlquileres.setNombres(mapaSocios, mapaPeliculas);
+         modeloAlquileres.setAlquileres(alquilerDAO.listar());
 
         
     }
