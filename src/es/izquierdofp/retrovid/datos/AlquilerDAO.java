@@ -65,19 +65,48 @@ public class AlquilerDAO {
         }
      
     public int insertar(Alquiler a) {
+        int limite = 0;
         int id = -1;
         LocalDate fechaAlq = null;
         LocalDate fechaPre = null;
         if (!(a == null || a.getFechaPrevista()==null || a.getFechaAlquiler()==null)) {
                 fechaAlq = LocalDate.parse(a.getFechaAlquiler());
                 fechaPre = LocalDate.parse(a.getFechaPrevista());
-    
+               
+                String sqlSocio = "select vip from socio where id = ?";
+                String sqlCNT = "select count(*) from alquiler where socio_id = ? and fecha_devolucion is null";
+                
+                
             if (!(fechaPre.isBefore(fechaAlq))) {
                 String sql = "insert into alquiler (socio_id, pelicula_id, fecha_alquiler, fecha_prevista, fecha_devolucion) values (?, ?, ?, ?, ?)";
+            
+     
+            try (Connection c = DatabaseManager.getConnection()){
+
+                try (PreparedStatement psSocio = c.prepareStatement(sqlSocio)) {
+                    psSocio.setInt(1, a.getSocioId());
+                    try (ResultSet rs = psSocio.executeQuery()) {
+                        if (!rs.next()) {
+                            return id;
+                        }
+                        if (rs.getInt("vip") == 1) {
+                            limite = 5;
+                        } else {
+                            limite = 3;
+                        }
+                    }
+                }
+
+                try (PreparedStatement psCnt = c.prepareStatement(sqlCNT)) {
+                    psCnt.setInt(1, a.getSocioId());
+                    try (ResultSet rs = psCnt.executeQuery()) {
+                        if (rs.next() && rs.getInt(1) >= limite) {
+                            return id;
+                        }
+                    }
+                }
                 
-                try (
-                        Connection c = DatabaseManager.getConnection();
-                        PreparedStatement ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+                try (PreparedStatement ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
                     ps.setInt(1, a.getSocioId());
                     ps.setInt(2, a.getPeliculaId());
                     ps.setString(3, a.getFechaAlquiler());
@@ -95,13 +124,18 @@ public class AlquilerDAO {
                 } catch (Exception e) {
                     return id;
                 }
+              }catch (SQLException e) {
+                e.printStackTrace();
+                }
             } else {
                 return id;
             }
         } else {
             return id;
         }
+         return id;
     }
+     
     
     public List<Alquiler> listarPorPelicula(int peliculaId) {
     List<Alquiler> lista = new ArrayList<>();
