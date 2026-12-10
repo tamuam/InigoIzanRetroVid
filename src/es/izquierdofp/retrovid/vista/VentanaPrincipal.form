@@ -101,11 +101,17 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Tema claro"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="mniTemaClaroActionPerformed"/>
+              </Events>
             </MenuItem>
             <MenuItem class="javax.swing.JMenuItem" name="mniTemaOscuro">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Tema oscuro"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="mniTemaOscuroActionPerformed"/>
+              </Events>
             </MenuItem>
           </SubComponents>
         </Menu>

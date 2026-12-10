@@ -366,9 +366,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         mnVer.setText("Ver");
 
         mniTemaClaro.setText("Tema claro");
+        mniTemaClaro.addActionListener(this::mniTemaClaroActionPerformed);
         mnVer.add(mniTemaClaro);
 
         mniTemaOscuro.setText("Tema oscuro");
+        mniTemaOscuro.addActionListener(this::mniTemaOscuroActionPerformed);
         mnVer.add(mniTemaOscuro);
 
         jMenuBar1.add(mnVer);
@@ -398,6 +400,14 @@ public class VentanaPrincipal extends javax.swing.JFrame {
        JOptionPane.showMessageDialog(this,"RetroVid-VideoClub Retro Desarrollo de Interfaces 2·DAM Izán e Iñigo ","Acerca de",JOptionPane.INFORMATION_MESSAGE); 
        
     }//GEN-LAST:event_mniAcercaDeActionPerformed
+
+    private void mniTemaClaroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniTemaClaroActionPerformed
+        cambiarTema(false);
+    }//GEN-LAST:event_mniTemaClaroActionPerformed
+
+    private void mniTemaOscuroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniTemaOscuroActionPerformed
+        cambiarTema(true);
+    }//GEN-LAST:event_mniTemaOscuroActionPerformed
 
     /**
      * @param args the command line arguments
