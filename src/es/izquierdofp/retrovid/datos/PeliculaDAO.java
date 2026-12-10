@@ -96,6 +96,9 @@ public class PeliculaDAO {
     
     public List<Pelicula> buscarPorTitulo(String texto) {
     List<Pelicula> lista = new ArrayList<>();
+        if (texto == null) {
+            return null;
+        }
     String sql = "select id, titulo, director, anio, formato_id, genero_id, copias, caratula from pelicula where lower(titulo) like ? ";
 
     try (Connection c = DatabaseManager.getConnection();
@@ -158,7 +161,7 @@ public class PeliculaDAO {
     
     public List<Pelicula> listarPorFormato(int id) {
     List<Pelicula> lista = new ArrayList<>();
-    String sql = "select p.id, p.titulo, p.director, p.anio, p.formato_id, p.genero_id, p.copias, p.caratula from pelicula p left join alquiler a on p.id = a.pelicula_id and a.fecha_devolucion is null group by p.id having p.copias - count(a.id) > 0 order by p.titulo asc";
+    String sql = "select id, titulo, director, anio, formato_id, genero_id, copias, caratula from pelicula where formato_id = ?";
 
     try (Connection c = DatabaseManager.getConnection();
          PreparedStatement ps = c.prepareStatement(sql)) {
