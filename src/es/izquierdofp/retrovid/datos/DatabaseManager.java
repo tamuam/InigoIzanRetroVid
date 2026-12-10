@@ -162,13 +162,13 @@ public class DatabaseManager {
             
             st.executeUpdate("insert into valoracion (pelicula_id, socio_id, puntuacion, comentario, fecha) values (2, 2, 5, 'Muy buena.', '2026-09-17')");
             st.executeUpdate("insert into valoracion (pelicula_id, socio_id, puntuacion, comentario, fecha) values (4, 4, 4, 'Clásico divertido.', '2026-09-30')");
-            st.executeUpdate("insert into valoracion (pelicula_id, socio_id, puntuacion, comentario, fecha) values (5, 5, 5, 'Gran western.', '2026-10-08')");
-            st.executeUpdate("insert into valoracion (pelicula_id, socio_id, puntuacion, comentario, fecha) values (1, 1, 4, 'Mantiene la tensión.', '2026-12-01')");
-            st.executeUpdate("insert into valoracion (pelicula_id, socio_id, puntuacion, comentario, fecha) values (3, 3, 5, 'Muy lograda.', '2026-12-04')");
-            st.executeUpdate("insert into valoracion (pelicula_id, socio_id, puntuacion, comentario, fecha) values (7, 1, 5, 'Muy inquietante.', '2026-09-15')");
-            st.executeUpdate("insert into valoracion (pelicula_id, socio_id, puntuacion, comentario, fecha) values (8, 2, 4, 'Un clásico de siempre.', '2026-09-25')");
-            st.executeUpdate("insert into valoracion (pelicula_id, socio_id, puntuacion, comentario, fecha) values (9, 3, 5, 'Emocionante de principio a fin.', '2026-09-25')");
-            st.executeUpdate("insert into valoracion (pelicula_id, socio_id, puntuacion, comentario, fecha) values (10, 4, 4, 'Gran historia y ambientación.', '2026-09-30')");
+            st.executeUpdate("insert into valoracion (pelicula_id, socio_id, puntuacion, comentario, fecha) values (5, 5, 2, 'Gran western.', '2026-10-08')");
+            st.executeUpdate("insert into valoracion (pelicula_id, socio_id, puntuacion, comentario, fecha) values (1, 1, 1, 'Mantiene la tensión.', '2026-12-01')");
+            st.executeUpdate("insert into valoracion (pelicula_id, socio_id, puntuacion, comentario, fecha) values (3, 3, 4, 'Muy lograda.', '2026-12-04')");
+            st.executeUpdate("insert into valoracion (pelicula_id, socio_id, puntuacion, comentario, fecha) values (7, 1, 2, 'Muy inquietante.', '2026-09-15')");
+            st.executeUpdate("insert into valoracion (pelicula_id, socio_id, puntuacion, comentario, fecha) values (8, 2, 5, 'Un clásico de siempre.', '2026-09-25')");
+            st.executeUpdate("insert into valoracion (pelicula_id, socio_id, puntuacion, comentario, fecha) values (9, 3, 4, 'Emocionante de principio a fin.', '2026-09-25')");
+            st.executeUpdate("insert into valoracion (pelicula_id, socio_id, puntuacion, comentario, fecha) values (10, 4, 3, 'Gran historia y ambientación.', '2026-09-30')");
             st.executeUpdate("insert into valoracion (pelicula_id, socio_id, puntuacion, comentario, fecha) values (1, 5, 5, 'Imprescindible.', '2026-10-06')");
             
         }catch(SQLException e){
