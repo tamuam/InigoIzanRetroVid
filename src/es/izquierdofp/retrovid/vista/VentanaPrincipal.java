@@ -138,8 +138,32 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             case 0-> tablaSocios;
             case 1-> tablaPeliculas;
             default -> tablaAlquileres;
-        };
-    }
+        };}
+     private void eliminarSeleccionado(){
+         JTable tabla = tablaActiva();
+         int filaVista = tabla.getSelectedRow();
+         if (filaVista<0) {
+             JOptionPane.showMessageDialog(this, "selecciona una fila antes");
+             return;
+         }
+         int fila = tabla.convertRowIndexToModel(filaVista);
+         int r= JOptionPane.showConfirmDialog(this, "Seguro que quiere eliinar","confirmar eliminacion",JOptionPane.YES_NO_OPTION,JOptionPane.WARNING_MESSAGE);
+         if (r !=JOptionPane.YES_OPTION) {
+             return;
+         }
+         boolean ok=switch(pestanas.getSelectedIndex()){
+             case 0->socioDAO.eliminar(modeloSocios.getSocio(fila).getId());
+                  case 1->peliculaDAO.eliminar(modeloPeliculas.getPelicula(fila).getId());
+             default-> alquilerDAO.eliminar(modeloAlquileres.getAlquiler(fila).getId());
+                      
+                 
+         };
+         if (!ok) {
+             JOptionPane.showMessageDialog(this, "No se pudo eliminar.", "error",JOptionPane.ERROR_MESSAGE);
+         }
+         cargarDatos();
+     }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -208,6 +232,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         popupTabla.add(jSeparator3);
 
         popEliminar.setText("Eliminar");
+        popEliminar.addActionListener(this::popEliminarActionPerformed);
         popupTabla.add(popEliminar);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -380,6 +405,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         mniEliminar.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_DELETE, 0));
         mniEliminar.setText("Eliminar");
+        mniEliminar.addActionListener(this::mniEliminarActionPerformed);
         mnEdicion.add(mniEliminar);
         mnEdicion.add(jSeparator2);
 
@@ -433,6 +459,14 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private void mniTemaOscuroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniTemaOscuroActionPerformed
         cambiarTema(true);
     }//GEN-LAST:event_mniTemaOscuroActionPerformed
+
+    private void popEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_popEliminarActionPerformed
+     eliminarSeleccionado();
+    }//GEN-LAST:event_popEliminarActionPerformed
+
+    private void mniEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniEliminarActionPerformed
+   eliminarSeleccionado();
+    }//GEN-LAST:event_mniEliminarActionPerformed
 
     /**
      * @param args the command line arguments
