@@ -4,7 +4,13 @@
  */
 package es.izquierdofp.retrovid.vista;
 import es.izquierdofp.retrovid.datos.SocioDAO;
-import java.util.ArrayList;
+import es.izquierdofp.retrovid.datos.FormatoDAO;
+import es.izquierdofp.retrovid.datos.GeneroDAO;
+import es.izquierdofp.retrovid.datos.PeliculaDAO;
+import es.izquierdofp.retrovid.modelo.Formato;
+import es.izquierdofp.retrovid.modelo.Genero;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  *
@@ -15,6 +21,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaPrincipal.class.getName());
     private final SocioDAO socioDAO = new SocioDAO();
     private SociosTableModel modeloSocios;
+    private final PeliculaDAO peliculaDAO = new PeliculaDAO();
+    private final FormatoDAO formatoDAO = new FormatoDAO();
+    private final GeneroDAO generoDAO = new GeneroDAO();
+    private PeliculasTableModel modeloPeliculas;
     /**
      * Creates new form VentanaPrincipal
      */
@@ -28,11 +38,27 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private void configurarTablas(){
         modeloSocios = new SociosTableModel(new java.util.ArrayList<>());
         tablaSocios.setModel(modeloSocios);
-        tablaSocios.setAutoCreateRowSorter(true);  
+        tablaSocios.setAutoCreateRowSorter(true);
+        modeloPeliculas=new PeliculasTableModel(new java.util.ArrayList<>() );
+        tablaPeliculas.setModel(modeloPeliculas);
+        tablaPeliculas.setAutoCreateRowSorter(true);
     }
     
     private void cargarDatos(){
         modeloSocios.setSocios(socioDAO.listar());
+        Map<Integer,String>mapaFormatos = new HashMap<>();
+        for (Formato f : formatoDAO.listar()) {
+            mapaFormatos.put(f.getId(),f.getNombre());
+        }
+        Map<Integer,String>mapaGeneros = new HashMap<>();
+        for(Genero g: generoDAO.listar()){
+            mapaGeneros.put(g.getId(),g.getNombre());
+            
+        }
+        modeloPeliculas.setCatalogos(mapaFormatos, mapaGeneros);
+        modeloPeliculas.setPeliculas(peliculaDAO.listar());
+
+        
     }
     /**
      * This method is called from within the constructor to initialize the form.
