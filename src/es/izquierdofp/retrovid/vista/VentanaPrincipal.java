@@ -3,6 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package es.izquierdofp.retrovid.vista;
+import com.formdev.flatlaf.FlatDarkLaf;
+import com.formdev.flatlaf.FlatLightLaf;
 import es.izquierdofp.retrovid.datos.SocioDAO;
 import es.izquierdofp.retrovid.datos.FormatoDAO;
 import es.izquierdofp.retrovid.datos.GeneroDAO;
@@ -17,6 +19,9 @@ import es.izquierdofp.retrovid.datos.AlquilerDAO;
 import es.izquierdofp.retrovid.datos.EstadisticasDAO;
 import es.izquierdofp.retrovid.modelo.Pelicula;
 import java.time.LocalDate;
+import javax.swing.JOptionPane;
+import javax.swing.SwingUtilities;
+import javax.swing.UIManager;
 
 /**
  *
@@ -97,7 +102,19 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         lblActivos.setText(" | Activos: " + activos);
         lblRetrasados.setText(" | Retrasados: " + retrasados);
    }
-    
+    private void cambiarTema(boolean oscuro){
+        try {
+            if (oscuro) {
+                UIManager.setLookAndFeel(new FlatDarkLaf());
+            }else{
+                 UIManager.setLookAndFeel(new FlatLightLaf());
+            }
+            SwingUtilities.updateComponentTreeUI(this);
+            SwingUtilities.updateComponentTreeUI(popupTabla);
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "no se pudo cambiar el tema: "+ e.getMessage());
+        }
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -171,7 +188,6 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("RetroVid — Videoclub Retro");
         setMinimumSize(new java.awt.Dimension(900, 600));
-        setPreferredSize(new java.awt.Dimension(1000, 650));
 
         panelSocios.setLayout(new java.awt.BorderLayout());
 
@@ -322,6 +338,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         mniSalir.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_Q, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         mniSalir.setText("Salir");
+        mniSalir.addActionListener(this::mniSalirActionPerformed);
         mnArchivo.add(mniSalir);
 
         jMenuBar1.add(mnArchivo);
@@ -359,6 +376,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         mnAyuda.setText("Ayuda");
 
         mniAcercaDe.setText("Acerca de…");
+        mniAcercaDe.addActionListener(this::mniAcercaDeActionPerformed);
         mnAyuda.add(mniAcercaDe);
 
         jMenuBar1.add(mnAyuda);
@@ -371,6 +389,15 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private void txtBuscarSociosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtBuscarSociosActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtBuscarSociosActionPerformed
+
+    private void mniSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniSalirActionPerformed
+       System.exit(0);
+    }//GEN-LAST:event_mniSalirActionPerformed
+
+    private void mniAcercaDeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniAcercaDeActionPerformed
+       JOptionPane.showMessageDialog(this,"RetroVid-VideoClub Retro Desarrollo de Interfaces 2·DAM Izán e Iñigo ","Acerca de",JOptionPane.INFORMATION_MESSAGE); 
+       
+    }//GEN-LAST:event_mniAcercaDeActionPerformed
 
     /**
      * @param args the command line arguments
