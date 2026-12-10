@@ -90,6 +90,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         popupTabla.add(popEliminar);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("RetroVid — Videoclub Retro");
+        setMinimumSize(new java.awt.Dimension(900, 600));
+        setPreferredSize(new java.awt.Dimension(1000, 650));
 
         panelSocios.setLayout(new java.awt.BorderLayout());
 

@@ -1,23 +1,27 @@
 package es.izquierdofp.retrovid;
 
+import com.formdev.flatlaf.FlatDarkLaf;
 import es.izquierdofp.retrovid.datos.DatabaseManager;
+import es.izquierdofp.retrovid.vista.VentanaPrincipal;
+import javax.swing.SwingUtilities;
+import javax.swing.UIManager;
 
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
- */
-
-/**
- *
- * @author 2DAM
- */
 public class Main {
 
-    /**
-     * @param args the command line arguments
-     */
     public static void main(String[] args) {
+
+        try {
+            UIManager.setLookAndFeel(new FlatDarkLaf());
+        } catch (Exception e) {
+            System.err.println("No se pudo cargar FlatLaf: " + e.getMessage());
+        }
+
+        
         DatabaseManager.inicializar();
+
+       
+        SwingUtilities.invokeLater(() -> {
+            new VentanaPrincipal().setVisible(true);
+        });
     }
-    
 }
