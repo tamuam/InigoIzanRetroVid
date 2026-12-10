@@ -90,10 +90,10 @@ public class AlquilerDAO {
                             return id;
                         }
                         if (rs.getInt("vip") == 1) {
-                            limite = 5;
-                        } else {
-                            limite = 3;
-                        }
+                        limite = 5;
+                    } else {
+                        limite = 3;
+                    }
                     }
                 }
 
