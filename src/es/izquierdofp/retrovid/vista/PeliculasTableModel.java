@@ -35,6 +35,10 @@ public class PeliculasTableModel extends AbstractTableModel {
         this.generos=generos;
         fireTableDataChanged();
     }
+      @Override
+    public String getColumnName(int col) {
+        return COLS[col];
+    }
     public Pelicula getPelicula(int fila){
         return peliculas.get(fila);
     }
