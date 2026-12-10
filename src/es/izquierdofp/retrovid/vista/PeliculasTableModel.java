@@ -56,9 +56,9 @@ public class PeliculasTableModel extends AbstractTableModel {
            case 0 -> p.getTitulo();
                           case 1 -> p.getDirector();
            case 2 -> p.getAnio();
-           case 3 -> p.getTitulo();
-           case 4 -> p.getTitulo();
-           case 5 -> p.getTitulo();
+           case 3 -> formatos.getOrDefault(p.getFormatoId(),"?");
+           case 4 -> generos.getOrDefault(p.getGeneroId(),"?");
+           case 5 -> p.getCopias();
            default -> "";
 
        };
