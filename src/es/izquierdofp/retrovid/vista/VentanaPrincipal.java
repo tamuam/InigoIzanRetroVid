@@ -14,7 +14,9 @@ import java.util.Map;
 import es.izquierdofp.retrovid.datos.ValoracionDAO;
 import es.izquierdofp.retrovid.modelo.Socio;
 import es.izquierdofp.retrovid.datos.AlquilerDAO;
+import es.izquierdofp.retrovid.datos.EstadisticasDAO;
 import es.izquierdofp.retrovid.modelo.Pelicula;
+import java.time.LocalDate;
 
 /**
  *
@@ -33,6 +35,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private ValoracionesTableModel modeloValoraciones;
     private AlquilerDAO alquilerDAO = new AlquilerDAO();
     private AlquileresTableModel modeloAlquileres;
+    private final EstadisticasDAO estadisticasDAO = new EstadisticasDAO();
     
     /**
      * Creates new form VentanaPrincipal
@@ -82,9 +85,19 @@ public class VentanaPrincipal extends javax.swing.JFrame {
           }
          modeloAlquileres.setNombres(mapaSocios, mapaPeliculas);
          modeloAlquileres.setAlquileres(alquilerDAO.listar());
+         actualizarEstadisticas();
 
         
     }
+    private void actualizarEstadisticas(){
+        int total = alquilerDAO.contar();
+        int activos = estadisticasDAO.alquileresActivos();
+        int retrasados = estadisticasDAO.retrasados(LocalDate.now().toString());
+        lblTotal.setText("Alquileres: " + total );
+        lblActivos.setText(" | Activos: " + activos);
+        lblRetrasados.setText(" | Retrasados: " + retrasados);
+   }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
