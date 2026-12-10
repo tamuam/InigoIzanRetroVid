@@ -50,7 +50,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         initComponents();
         configurarTablas(); 
         configurarPopUp();
+                configurarMaestroDetalle();
           cargarDatos(); 
+                  cargarDetalle();
              setLocationRelativeTo(null);
     }
 
@@ -81,6 +83,13 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 }
             });
         }
+    }
+    private void configurarMaestroDetalle(){
+        tablaPeliculas.getSelectionModel().addListSelectionListener(e->{
+            if (!e.getValueIsAdjusting()) {
+                cargarDetalle();
+            }
+        });
     }
     
     
@@ -120,6 +129,21 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         lblActivos.setText(" | Activos: " + activos);
         lblRetrasados.setText(" | Retrasados: " + retrasados);
    }
+    private void cargarDetalle(){
+        int filaVista = tablaPeliculas.getSelectedRow();
+        if (filaVista<0) {
+            modeloValoraciones.setValoraciones(new java.util.ArrayList<>());
+            barMedia.setValue(0);
+            barMedia.setString("selecciona pelicula:");
+            return;
+        }
+        int fila=tablaPeliculas.convertRowIndexToModel(filaVista);
+        Pelicula p = modeloPeliculas.getPelicula(fila);
+        modeloValoraciones.setValoraciones(valoracionDAO.listarPorPelicula(p.getId()));
+        double media = valoracionDAO.media(p.getId());
+        barMedia.setValue((int) Math.round(media * 10));
+        barMedia.setString(media == 0 ? "Sin valoraciones" : String.format("%.1f ★", media));
+    }
     private void cambiarTema(boolean oscuro){
         try {
             if (oscuro) {
