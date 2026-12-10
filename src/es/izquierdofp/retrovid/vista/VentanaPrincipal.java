@@ -52,7 +52,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         configurarPopUp();
                 configurarMaestroDetalle();
           cargarDatos(); 
-                  cargarDetalle();
+               
              setLocationRelativeTo(null);
     }
 
@@ -118,6 +118,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
          modeloAlquileres.setNombres(mapaSocios, mapaPeliculas);
          modeloAlquileres.setAlquileres(alquilerDAO.listar());
          actualizarEstadisticas();
+            cargarDetalle();
 
         
     }
