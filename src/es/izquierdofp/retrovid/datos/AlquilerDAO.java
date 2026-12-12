@@ -75,7 +75,8 @@ public class AlquilerDAO {
                
                 String sqlSocio = "select vip from socio where id = ?";
                 String sqlCNT = "select count(*) from alquiler where socio_id = ? and fecha_devolucion is null";
-                
+                String sqlPeli = "select copias_disponibles from pelicula where id = ?";
+                String sqlResta = "update pelicula set copias_disponibles = copias_disponibles - 1 where id = ?";
                 
             if (!(fechaPre.isBefore(fechaAlq))) {
                 String sql = "insert into alquiler (socio_id, pelicula_id, fecha_alquiler, fecha_prevista, fecha_devolucion) values (?, ?, ?, ?, ?)";
@@ -90,10 +91,10 @@ public class AlquilerDAO {
                             return id;
                         }
                         if (rs.getInt("vip") == 1) {
-                        limite = 5;
-                    } else {
-                        limite = 3;
-                    }
+                            limite = 5;
+                        } else {
+                            limite = 3;
+                        }
                     }
                 }
 
@@ -101,6 +102,15 @@ public class AlquilerDAO {
                     psCnt.setInt(1, a.getSocioId());
                     try (ResultSet rs = psCnt.executeQuery()) {
                         if (rs.next() && rs.getInt(1) >= limite) {
+                            return id;
+                        }
+                    }
+                }
+
+                try (PreparedStatement psPeli = c.prepareStatement(sqlPeli)) {
+                    psPeli.setInt(1, a.getPeliculaId());
+                    try (ResultSet rs = psPeli.executeQuery()) {
+                        if (!rs.next() || rs.getInt("copias_disponibles") <= 0) {
                             return id;
                         }
                     }
@@ -113,14 +123,19 @@ public class AlquilerDAO {
                     ps.setString(4, a.getFechaPrevista());
                     ps.setString(5, a.getFechaDevolucion());
 
-                    ps.executeUpdate();
-                    try (ResultSet rs = ps.getGeneratedKeys()) {
-                        while (rs.next()) {
-                            id = rs.getInt(1);
+                    if(ps.executeUpdate() > 0){
+                        try (ResultSet rs = ps.getGeneratedKeys()) {
+                            while (rs.next()) {
+                                id = rs.getInt(1);
+                                a.setId(id);
+                            }
                         }
-                        return id;
+                        try (PreparedStatement psUpd = c.prepareStatement(sqlResta)) {
+                            psUpd.setInt(1, a.getPeliculaId());
+                            psUpd.executeUpdate();
+                        }
                     }
-
+                    return id;
                 } catch (Exception e) {
                     return id;
                 }
@@ -136,7 +151,6 @@ public class AlquilerDAO {
          return id;
     }
      
-    
     public List<Alquiler> listarPorPelicula(int peliculaId) {
     List<Alquiler> lista = new ArrayList<>();
     String sql = "select * from alquiler where pelicula_id = ? order by fecha_alquiler desc";
