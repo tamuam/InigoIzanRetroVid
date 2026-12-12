@@ -1,11 +1,17 @@
 package es.izquierdofp.retrovid.datos;
 
+import java.io.File;
 import java.sql.*;
 
 public class DatabaseManager {
-
-    private static final String DB_URL = "jdbc:sqlite:retrovid.db";
-
+    private static final String CARPETA_BD = System.getProperty("user.home") + "/.retrovid";
+    
+    private static String urlbd(){
+        new File(CARPETA_BD).mkdirs();
+        return "jdbc:sqlite:" + CARPETA_BD + "/retrovid.db";
+    }
+    private static final String DB_URL = urlbd();
+    
     public static Connection getConnection() throws SQLException {
         Connection conn = DriverManager.getConnection(DB_URL);
 
