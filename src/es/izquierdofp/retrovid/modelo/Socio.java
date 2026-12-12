@@ -97,7 +97,7 @@ public class Socio {
 
     @Override
     public String toString() {
-        return "Socio{" + "id=" + id + ", nombre=" + nombre + ", email=" + email + ", telefono=" + telefono + ", alta=" + alta + ", vip=" + vip + ", foto=" + foto + '}';
+        return nombre;
     }
     
     

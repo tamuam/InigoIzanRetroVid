@@ -110,7 +110,7 @@ public class Pelicula {
 
     @Override
     public String toString() {
-        return "Pelicula{" + "id=" + id + ", titulo=" + titulo + ", director=" + director + ", anio=" + anio + ", formatoId=" + formatoId + ", generoId=" + generoId + ", copias=" + copias + ", caratula=" + caratula + '}';
+       return titulo;
     }
         
     
