@@ -22,7 +22,9 @@ public class ValoracionesTableModel extends AbstractTableModel{
     public ValoracionesTableModel(List<Valoracion> valoraciones) {
         this.valoraciones = valoraciones;
     }
-    
+        public Valoracion getValoracion(int fila) {
+        return valoraciones.get(fila);
+    }
     public void setValoraciones(List<Valoracion>valoraciones){
         this.valoraciones= valoraciones;
         fireTableDataChanged();

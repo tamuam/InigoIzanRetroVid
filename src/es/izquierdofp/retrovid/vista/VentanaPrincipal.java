@@ -398,6 +398,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         panelBotonesValoracion.add(btnEditarValoracion);
 
         btnQuitarValoracion.setText("Quitar");
+        btnQuitarValoracion.addActionListener(this::btnQuitarValoracionActionPerformed);
         panelBotonesValoracion.add(btnQuitarValoracion);
 
         panelDetalle.add(panelBotonesValoracion, java.awt.BorderLayout.SOUTH);
@@ -536,6 +537,19 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private void mniExportarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniExportarActionPerformed
     exportarCSV();
     }//GEN-LAST:event_mniExportarActionPerformed
+
+    private void btnQuitarValoracionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuitarValoracionActionPerformed
+    int fila =tablaValoraciones.getSelectedRow();
+        if (fila<0) {
+            JOptionPane.showMessageDialog(this, "Selecciona antes una valoracion");
+            return;
+        }
+        int r = JOptionPane.showConfirmDialog(this, "¿Quitar esta valoración?","Confrimar",JOptionPane.YES_NO_OPTION);
+        if (r==JOptionPane.YES_OPTION) {
+            valoracionDAO.eliminar(modeloValoraciones.getValoracion(fila).getId());
+            cargarDetalle();
+        }
+    }//GEN-LAST:event_btnQuitarValoracionActionPerformed
 
     /**
      * @param args the command line arguments
