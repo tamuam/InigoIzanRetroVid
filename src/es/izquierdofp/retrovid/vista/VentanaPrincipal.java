@@ -445,9 +445,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         getContentPane().add(panelEstadisticas, java.awt.BorderLayout.SOUTH);
 
         mnArchivo.setText("Archivo");
-        mnArchivo.addActionListener(this::mnArchivoActionPerformed);
 
         mniExportar.setText("Exportar CSV…");
+        mniExportar.addActionListener(this::mniExportarActionPerformed);
         mnArchivo.add(mniExportar);
         mnArchivo.add(jSeparator1);
 
@@ -533,9 +533,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
    eliminarSeleccionado();
     }//GEN-LAST:event_mniEliminarActionPerformed
 
-    private void mnArchivoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mnArchivoActionPerformed
-  exportarCSV();
-    }//GEN-LAST:event_mnArchivoActionPerformed
+    private void mniExportarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniExportarActionPerformed
+    exportarCSV();
+    }//GEN-LAST:event_mniExportarActionPerformed
 
     /**
      * @param args the command line arguments
