@@ -21,7 +21,7 @@ public class SocioDAO {
     
     public List<Socio> listar(){
         List<Socio> lista = new ArrayList<>();
-        String sql = "select id, nombre, email, telefono, alta, vip, foto from socio order by id asc";
+        String sql = "select id, nombre, email, telefono, alta, vip, foto from socio order by nombre asc";
         
         try (Connection c = DatabaseManager.getConnection();
              PreparedStatement ps = c.prepareStatement(sql);
@@ -42,6 +42,35 @@ public class SocioDAO {
             e.printStackTrace();
         }
 
+        return lista;
+    }
+    
+    public List<Socio> buscar(String texto) {
+        List<Socio> lista = new ArrayList<>();
+        String sql = "select id, nombre, email, telefono, alta, vip, foto from socio where nombre like ? OR email like ? order by nombre asc";
+
+        try (Connection c = DatabaseManager.getConnection();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            
+            ps.setString(1, ("%" + texto + "%"));
+            ps.setString(2, ("%" + texto + "%"));
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    lista.add(new Socio(
+                        rs.getInt("id"),
+                        rs.getString("nombre"),
+                        rs.getString("email"),
+                        rs.getString("telefono"),
+                        rs.getString("alta"),
+                        rs.getBoolean("vip"),
+                        rs.getString("foto")
+                    ));
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
         return lista;
     }
     

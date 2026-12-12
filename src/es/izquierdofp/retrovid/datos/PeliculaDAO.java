@@ -20,7 +20,7 @@ import java.util.List;
 public class PeliculaDAO {
     public List<Pelicula> listar(){
         List<Pelicula> lista = new ArrayList<>();
-        String sql = "select id, titulo, director, anio, formato_id, genero_id, copias, caratula from pelicula order by id asc";
+        String sql = "select id, titulo, director, anio, formato_id, genero_id, copias, caratula from pelicula order by titulo asc";
         
         try (Connection c = DatabaseManager.getConnection();
              PreparedStatement ps = c.prepareStatement(sql);
