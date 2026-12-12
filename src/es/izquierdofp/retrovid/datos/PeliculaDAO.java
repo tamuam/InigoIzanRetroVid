@@ -46,6 +46,37 @@ public class PeliculaDAO {
         return lista;
     }
     
+    public List<Pelicula> buscar(String texto) {
+        List<Pelicula> lista = new ArrayList<>();
+        String sql = "select id, titulo, director, anio, formato_id, genero_id, copias, caratula from pelicula where titulo like ? or director like ? order by titulo asc";
+
+        try (Connection c = DatabaseManager.getConnection();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            
+            ps.setString(1, ("%" + texto + "%"));
+            ps.setString(2, ("%" + texto + "%"));
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    Pelicula p = new Pelicula();
+                    p.setId(rs.getInt("id"));
+                    p.setTitulo(rs.getString("titulo"));
+                    p.setDirector(rs.getString("director"));
+                    p.setAnio(rs.getInt("anio"));
+                    p.setFormatoId(rs.getInt("formato_id"));
+                    p.setGeneroId(rs.getInt("genero_id"));
+                    p.setCopias(rs.getInt("copias"));
+                    p.setCaratula(rs.getString("caratula"));
+                    lista.add(p);
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return lista;
+    }
+    
     public Pelicula obtener(int id){
         Pelicula objeto = null;
         String sql = "select id, titulo, director, anio, formato_id, genero_id, copias, caratula from pelicula where id = ?";
