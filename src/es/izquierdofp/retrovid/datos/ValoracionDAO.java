@@ -180,10 +180,23 @@ public class ValoracionDAO {
             return id;
         }
         
+        String sqlComprobar = "select count(*) from alquiler where socio_id = ? and pelicula_id = ?";
+        
         String sql = "insert into valoracion (pelicula_id, socio_id, puntuacion, comentario, fecha) values (?, ?, ?, ?, ?)";
         
-        try(Connection c = DatabaseManager.getConnection();
-            PreparedStatement ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+        try(Connection c = DatabaseManager.getConnection()){
+            
+            try (PreparedStatement psConp = c.prepareStatement(sqlComprobar)) {
+                psConp.setInt(1, objeto.getSocioId());
+                psConp.setInt(2, objeto.getPeliculaId());
+                try (ResultSet rsCheck = psConp.executeQuery()) {
+                    if (rsCheck.next() && rsCheck.getInt(1) == 0) {
+                        return -1;
+                    }
+                }
+            }
+               
+           try (PreparedStatement ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
                     ps.setInt(1, objeto.getPeliculaId());
                     ps.setInt(2, objeto.getSocioId());
                     ps.setInt(3, objeto.getPuntuacion());
@@ -198,7 +211,8 @@ public class ValoracionDAO {
                             }
                         }
                     }
-                } catch (Exception e) {
+                }
+           }catch (Exception e) {
                     return id;
            }
         return id;
