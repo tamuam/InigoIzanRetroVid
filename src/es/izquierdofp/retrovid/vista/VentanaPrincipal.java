@@ -197,7 +197,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
          JTable tabla = tablaActiva();
          JFileChooser fc = new JFileChooser();
          fc.setDialogTitle("Exportar a CSV");
-         fc.setFileFilter(new FileNameExtensionFilter("ARchivos CSV (*.csv)","csv"));
+         fc.setFileFilter(new FileNameExtensionFilter("Archivos CSV (*.csv)","csv"));
          if (fc.showSaveDialog(this)!=JFileChooser.APPROVE_OPTION) {
              return;
          }
@@ -208,7 +208,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
          try (PrintWriter pw = new PrintWriter(archivo,StandardCharsets.UTF_8)){
              for (int i = 0; i < tabla.getColumnCount(); i++) {
                  if (i>0)pw.print(";");
-                 pw.print(tabla.getColumn(i));
+                 pw.print(tabla.getColumnName(i));
              }
              pw.println();
              for (int i = 0; i < tabla.getRowCount(); i++) {
