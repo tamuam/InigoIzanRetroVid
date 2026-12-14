@@ -3,7 +3,7 @@
 La tematica elegida es RetroVid
 
 - Izan Acon - GitHub: 'tamuam'
-- Iñigo - GitHub: ''
+- Iñigo Garcia - GitHub: 'InigoGBC'
 
 
 
