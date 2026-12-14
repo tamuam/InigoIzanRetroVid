@@ -44,8 +44,23 @@ La tematica elegida es RetroVid
 
 
 # 6. Configuracion y administracion
+
+### Ubicación de la base de datos
 - La aplicación utiliza **SQLite** y guarda la base de datos en la carpeta `.retrovid` dentro del directorio de usuario del sistema
     - **Ejemplo en Windows:** `C:\Users\<NombreUsuario>\.retrovid\retrovid.db`
+- Si la carpeta o el archivo `retrovid.db` no existen al arrancar, la aplicación los crea automáticamente.
 
+### Copia de seguridad y restauración
+- **Copia de seguridad:** Cierra por completo **RetroVid** y copia el archivo `retrovid.db`
+**Restauración:** Cierra por completo **RetroVid** y sustituye el archivo `<HOME>/.retrovid/retrovid.db` por la copia de seguridad que deseas recuperar.
+
+
+### Empezar de cero
+- Cierra **RetroVid** y elimina el archivo `<HOME>/.retrovid/retrovid.db` (o borra toda la carpeta `<HOME>/.retrovid`).
+- Al iniciar de nuevo **RetroVid**, se creará una base de datos limpia desde cero con la estructura y los datos iniciales.
+
+### Desinstalar la aplicación
+1. Cierra **RetroVid** si está en ejecución.
+2. Abre en Windows **Configuración → Aplicaciones → Aplicaciones instaladas**
 
 
