@@ -17,11 +17,13 @@ import es.izquierdofp.retrovid.datos.ValoracionDAO;
 import es.izquierdofp.retrovid.modelo.Socio;
 import es.izquierdofp.retrovid.datos.AlquilerDAO;
 import es.izquierdofp.retrovid.datos.EstadisticasDAO;
+import es.izquierdofp.retrovid.modelo.Alquiler;
 import es.izquierdofp.retrovid.modelo.Pelicula;
 import java.io.File;
 import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.regex.Pattern;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
@@ -244,6 +246,76 @@ public class VentanaPrincipal extends javax.swing.JFrame {
          }
          cargarDatos();
      }
+     
+     private void registrarDevolucion(){
+         if (pestanas.getSelectedIndex()!=2) {
+             JOptionPane.showMessageDialog(this, "Las devoluciones se registran en la pestaña Alquileres");
+             return;
+         }
+         int filaVista =  tablaAlquileres.getSelectedRow();
+         if (filaVista<0) {
+             JOptionPane.showMessageDialog(this, "Seleccione antes un alquiler");
+             return;
+         }
+         Alquiler a = modeloAlquileres.getAlquiler(tablaAlquileres.convertRowIndexToModel(filaVista));
+         if (a.getFechaDevolucion()!=null) {
+             JOptionPane.showMessageDialog(this, "Este alquiler ya ha sido devuelto");
+             return;
+         }
+         LocalDate hoy = LocalDate.now(); 
+         LocalDate previsto = LocalDate.parse(a.getFechaPrevista());
+         long diasRetraso =Math.max(0, ChronoUnit.DAYS.between(previsto, hoy));
+         Socio socio = socioDAO.obtener(a.getSocioId());
+         double recargo = diasRetraso*0.50;
+         if (socio.isVip()) {
+            recargo= recargo/2;
+         }
+         if (!alquilerDAO.devolver(a.getId(), hoy.toString())) {
+             JOptionPane.showMessageDialog(this, "No se pudo registar devolucion","error",JOptionPane.ERROR_MESSAGE);
+             return;
+         }
+         
+         String titulo = peliculaDAO.obtener(a.getPeliculaId()).getTitulo();
+         String ticket = "====   RETROVID ·   TICKET DE DEVOLUCIÓN    ====\n"
+                 +"Socio:           " + socio.getNombre()+(socio.isVip() ? " (VIP )" : "")+ "\n"
+                 +"Película:        " + titulo + "\n" 
+                 +"Fecha Alquiler:  " + a.getFechaAlquiler() + "\n"
+                 +"Fecha Prevista:  " + a.getFechaPrevista() + "\n"
+                 +"Fecha Devolución " + hoy + "\n"
+                 +"Día de retraso   " + diasRetraso + "\n" 
+                 +"Recargo          " + String.format("%.2f €", recargo)+ "\n"
+                 +"==================================================";
+         
+         cargarDatos();
+         
+         Object[] opciones = {
+             "Guardar .txt","Cerrar"
+         };
+         int r = JOptionPane.showOptionDialog(this, ticket, "Ticket devolcuión", JOptionPane.DEFAULT_OPTION, JOptionPane.INFORMATION_MESSAGE, null, opciones, opciones[1]);
+         if (r==0) {
+             guardarTickect(ticket);
+         }
+         
+         
+     }
+     private void guardarTickect(String ticket){
+         JFileChooser fc = new JFileChooser();
+         fc.setDialogTitle("Guardar ticket");
+         fc.setFileFilter(new FileNameExtensionFilter("archivos de texto (*.txt)","txt"));
+         if (fc.showSaveDialog(this)!=JFileChooser.APPROVE_OPTION) {
+             return;
+         }
+         File archivo = fc.getSelectedFile();
+         if (!archivo.getName().toLowerCase().endsWith(".txt")) {
+             archivo= new File(archivo.getParentFile(),archivo.getName()+".txt");
+         }
+         try (PrintWriter pw = new PrintWriter(archivo,StandardCharsets.UTF_8)){
+             pw.print(ticket);
+             JOptionPane.showMessageDialog(this, "Ticket guardado en " + archivo.getName());
+         } catch (Exception e) {
+             JOptionPane.showMessageDialog(this, "Error al guardar"+ e.getMessage(),"error",JOptionPane.ERROR_MESSAGE);
+         }
+     }
      private void exportarCSV(){
          JTable tabla = tablaActiva();
          JFileChooser fc = new JFileChooser();
@@ -293,6 +365,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         popEditar = new javax.swing.JMenuItem();
         jSeparator3 = new javax.swing.JPopupMenu.Separator();
         popEliminar = new javax.swing.JMenuItem();
+        popDevolver = new javax.swing.JMenuItem();
         pestanas = new javax.swing.JTabbedPane();
         panelSocios = new javax.swing.JPanel();
         panelBuscarSocios = new javax.swing.JPanel();
@@ -349,6 +422,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         popEliminar.setText("Eliminar");
         popEliminar.addActionListener(this::popEliminarActionPerformed);
         popupTabla.add(popEliminar);
+
+        popDevolver.setText("Registrar devolución");
+        popDevolver.addActionListener(this::popDevolverActionPerformed);
+        popupTabla.add(popDevolver);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("RetroVid — Videoclub Retro");
@@ -602,6 +679,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnQuitarValoracionActionPerformed
 
+    private void popDevolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_popDevolverActionPerformed
+    registrarDevolucion();
+    }//GEN-LAST:event_popDevolverActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -667,6 +748,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JPanel panelPeliculas;
     private javax.swing.JPanel panelSocios;
     private javax.swing.JTabbedPane pestanas;
+    private javax.swing.JMenuItem popDevolver;
     private javax.swing.JMenuItem popEditar;
     private javax.swing.JMenuItem popEliminar;
     private javax.swing.JMenuItem popNuevo;

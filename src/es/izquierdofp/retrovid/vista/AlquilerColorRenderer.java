@@ -35,12 +35,12 @@ public class AlquilerColorRenderer extends DefaultTableCellRenderer{
         if (a.getFechaDevolucion()!=null) {
             label.setForeground(Color.GRAY);
         }else if (a.getFechaPrevista().compareTo(hoy)<0) {
-            label.setForeground(new Color(200,60,60));
+            label.setBackground(new Color(200,60,60));
             label.setForeground(Color.WHITE);
             
     
 }else if (a.getFechaPrevista().equals(hoy)) {
-              label.setForeground(new Color(235,150,30));
+              label.setBackground(new Color(235,150,30));
                 label.setForeground(Color.BLACK);
         }
            return label; 
