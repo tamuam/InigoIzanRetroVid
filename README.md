@@ -62,5 +62,6 @@ La tematica elegida es RetroVid
 ### Desinstalar la aplicación
 1. Cierra **RetroVid** si está en ejecución.
 2. Abre en Windows **Configuración → Aplicaciones → Aplicaciones instaladas**
+3. Busca **RetroVid** (versión `1.0.0`), haz clic en el menú de opciones (`...`) y selecciona **Desinstalar**.
 
 
