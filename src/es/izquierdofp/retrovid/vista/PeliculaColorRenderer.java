@@ -29,7 +29,7 @@ public class PeliculaColorRenderer extends DefaultTableCellRenderer{
        
         if (!isSelected) {
             PeliculasTableModel modelo = (PeliculasTableModel) table.getModel();
-            Pelicula p = modelo.getPelicula(table.convertColumnIndexToModel(row));
+            Pelicula p = modelo.getPelicula(table.convertRowIndexToModel(row));
             label.setBackground(COLORES[p.getFormatoId()%COLORES.length]);
             label.setForeground(Color.white);
         }

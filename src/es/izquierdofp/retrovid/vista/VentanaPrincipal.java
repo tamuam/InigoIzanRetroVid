@@ -19,6 +19,7 @@ import es.izquierdofp.retrovid.datos.AlquilerDAO;
 import es.izquierdofp.retrovid.datos.EstadisticasDAO;
 import es.izquierdofp.retrovid.modelo.Alquiler;
 import es.izquierdofp.retrovid.modelo.Pelicula;
+import es.izquierdofp.retrovid.modelo.Valoracion;
 import java.io.File;
 import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
@@ -69,8 +70,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         conectarBuscador(txtBuscarPeliculas, sorterPeliculas, 0, 1);
                 configurarMaestroDetalle();
           cargarDatos(); 
-               
-             setLocationRelativeTo(null);
+          setSize(1000,700);
+          setLocationRelativeTo(null);
+          splitPeliculas.setResizeWeight(0.55);
+          SwingUtilities.invokeLater(()->splitPeliculas.setDividerLocation(0.55));
+          
     }
 
     private void configurarTablas(){
@@ -520,9 +524,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         panelBotonesValoracion.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT));
 
         btnAnadirValoracion.setText("Añadir");
+        btnAnadirValoracion.addActionListener(this::btnAnadirValoracionActionPerformed);
         panelBotonesValoracion.add(btnAnadirValoracion);
 
         btnEditarValoracion.setText("Editar");
+        btnEditarValoracion.addActionListener(this::btnEditarValoracionActionPerformed);
         panelBotonesValoracion.add(btnEditarValoracion);
 
         btnQuitarValoracion.setText("Quitar");
@@ -682,6 +688,40 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private void popDevolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_popDevolverActionPerformed
     registrarDevolucion();
     }//GEN-LAST:event_popDevolverActionPerformed
+
+    private void btnAnadirValoracionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAnadirValoracionActionPerformed
+      int filaVista = tablaPeliculas.getSelectedRow();
+        if (filaVista<0) {
+            JOptionPane.showMessageDialog(this, "Selcciona una pelicula antes.");
+            return;
+       }
+        Pelicula p = modeloPeliculas.getPelicula(tablaPeliculas.convertRowIndexToModel(filaVista));
+        DialogoValoracion dlg = new DialogoValoracion(this, null, socioDAO.listar());
+        dlg.setVisible(true);
+        if (dlg.isGuardado()) {
+            Valoracion v = dlg.getValoracion();
+            v.setPeliculaId(p.getId());
+            if (valoracionDAO.insertar(v)==-1) {
+                JOptionPane.showMessageDialog(this, "No se pudo guardar", "Error", JOptionPane.ERROR_MESSAGE);
+            }
+            cargarDetalle();
+        }
+    }//GEN-LAST:event_btnAnadirValoracionActionPerformed
+
+    private void btnEditarValoracionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarValoracionActionPerformed
+    int fila = tablaValoraciones.getSelectedRow();
+        if (fila<0) {
+            JOptionPane.showMessageDialog(this, "Seleccione primero valoracion");
+            return;
+        }
+        Valoracion v = modeloValoraciones.getValoracion(fila);
+        DialogoValoracion dlg = new DialogoValoracion(this, v, socioDAO.listar());
+        dlg.setVisible(true);
+        if (dlg.isGuardado()) {
+            valoracionDAO.actualizar(dlg.getValoracion());
+            cargarDetalle();
+        }
+    }//GEN-LAST:event_btnEditarValoracionActionPerformed
 
     /**
      * @param args the command line arguments
