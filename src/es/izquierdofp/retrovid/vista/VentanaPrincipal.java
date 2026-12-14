@@ -22,12 +22,18 @@ import java.io.File;
 import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
+import java.util.regex.Pattern;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
+import javax.swing.JTextField;
+import javax.swing.RowFilter;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 import javax.swing.filechooser.FileNameExtensionFilter;
+import javax.swing.table.TableRowSorter;
 
 /**
  *
@@ -42,6 +48,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private final FormatoDAO formatoDAO = new FormatoDAO();
     private final GeneroDAO generoDAO = new GeneroDAO();
     private PeliculasTableModel modeloPeliculas;
+    private TableRowSorter<SociosTableModel> sorterSocios;
+    private TableRowSorter<PeliculasTableModel> sorterPeliculas;
     private final ValoracionDAO valoracionDAO = new ValoracionDAO();
     private ValoracionesTableModel modeloValoraciones;
     private AlquilerDAO alquilerDAO = new AlquilerDAO();
@@ -55,6 +63,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         initComponents();
         configurarTablas(); 
         configurarPopUp();
+        conectarBuscador(txtBuscarSocios, sorterSocios, 0, 1);
+        conectarBuscador(txtBuscarPeliculas, sorterPeliculas, 0, 1);
                 configurarMaestroDetalle();
           cargarDatos(); 
                
@@ -64,15 +74,26 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private void configurarTablas(){
         modeloSocios = new SociosTableModel(new java.util.ArrayList<>());
         tablaSocios.setModel(modeloSocios);
-        tablaSocios.setAutoCreateRowSorter(true);
+       sorterSocios = new TableRowSorter<>(modeloSocios);
+       tablaSocios.setRowSorter(sorterSocios);
         modeloPeliculas=new PeliculasTableModel(new java.util.ArrayList<>() );
         tablaPeliculas.setModel(modeloPeliculas);
-        tablaPeliculas.setAutoCreateRowSorter(true);
+        sorterPeliculas = new TableRowSorter<>(modeloPeliculas);
+        tablaPeliculas.setRowSorter(sorterPeliculas);
         modeloValoraciones = new ValoracionesTableModel(new java.util.ArrayList<>());
         tablaValoraciones.setModel(modeloValoraciones);
         modeloAlquileres = new AlquileresTableModel(new java.util.ArrayList<>());
         tablaAlquileres.setModel(modeloAlquileres);
         tablaAlquileres.setAutoCreateRowSorter(true);
+        AlquilerColorRenderer r = new AlquilerColorRenderer();
+        for (int i = 0; i < tablaAlquileres.getColumnCount(); i++) {
+            tablaAlquileres.getColumnModel().getColumn(i).setCellRenderer(r);
+        }
+          PeliculaColorRenderer p = new PeliculaColorRenderer();
+        for (int i = 0; i < tablaPeliculas.getColumnCount(); i++) {
+            tablaPeliculas.getColumnModel().getColumn(i).setCellRenderer(p);
+        }
+        
     }
     private void configurarPopUp(){
         JTable[]tablas ={tablaSocios,tablaPeliculas,tablaAlquileres};
@@ -126,6 +147,36 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             cargarDetalle();
 
         
+    }
+    private void conectarBuscador(JTextField campo,TableRowSorter<?> sorter,int col1,int col2){
+        campo.getDocument().addDocumentListener(new DocumentListener(){
+            @Override
+            public void insertUpdate(DocumentEvent e) {
+                filtrar();
+            }
+
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                  filtrar();
+            }
+
+            @Override
+            public void changedUpdate(DocumentEvent e) {
+                  filtrar();
+            }
+            private void filtrar(){
+                String texto = campo.getText().trim();
+                if (texto.isEmpty()) {
+                    sorter.setRowFilter(null);
+                }else{
+                    sorter.setRowFilter(RowFilter.regexFilter("(?i)"+Pattern.quote( texto),col1,col2));
+                }
+            }
+            
+            
+            
+            
+        });
     }
     private void actualizarEstadisticas(){
         int total = alquilerDAO.contar();
