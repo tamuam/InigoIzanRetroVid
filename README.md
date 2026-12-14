@@ -17,11 +17,14 @@ La tematica elegida es RetroVid
 ![Ventana principal en tema oscuro](img/oscuro.png)
 
 ## Dialogos de gestión
-    FALTA
+   
+![Ventana principal diferenciadora1](img/peli.png)
+![Ventana principal diferenciadora2](img/valoracion.png)
 
 ## Funcionalidad diferenciadora
-    FALTA
-
+   
+![Ventana principal diferenciadora](img/diferenciadora.png)
+![Ventana principal diferenciadora](img/t.png)
 
 # 3. Requisitos del sistema
 
