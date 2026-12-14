@@ -73,6 +73,15 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         modeloAlquileres = new AlquileresTableModel(new java.util.ArrayList<>());
         tablaAlquileres.setModel(modeloAlquileres);
         tablaAlquileres.setAutoCreateRowSorter(true);
+        AlquilerColorRenderer r = new AlquilerColorRenderer();
+        for (int i = 0; i < tablaAlquileres.getColumnCount(); i++) {
+            tablaAlquileres.getColumnModel().getColumn(i).setCellRenderer(r);
+        }
+          PeliculaColorRenderer p = new PeliculaColorRenderer();
+        for (int i = 0; i < tablaPeliculas.getColumnCount(); i++) {
+            tablaPeliculas.getColumnModel().getColumn(i).setCellRenderer(r);
+        }
+        
     }
     private void configurarPopUp(){
         JTable[]tablas ={tablaSocios,tablaPeliculas,tablaAlquileres};
