@@ -250,7 +250,32 @@ public class VentanaPrincipal extends javax.swing.JFrame {
          }
          cargarDatos();
      }
-     
+     private void nuevoRegistro(){
+         switch (pestanas.getSelectedIndex()) {
+             case 1->nuevaPelicula();
+                 
+                 
+             default -> JOptionPane.showMessageDialog(this, "Todavía no disponible en esta pestaña. " );
+                     
+               
+         }
+     }
+     private void editarSeleccionado(){
+         switch(pestanas.getSelectedIndex()){
+             case 1 ->editarSeleccionado();
+             default ->   JOptionPane.showMessageDialog(this, "Todavia no disponible en esta pestaña");
+         }
+     }
+     private void nuevaPelicula(){
+         DialogoPelicula dlg = new DialogoPelicula(this, null, formatoDAO.listar(), generoDAO.listar());
+         dlg.setVisible(true);
+         if (dlg.isGuardado()) {
+             if (peliculaDAO.insertar(dlg.getPelicula())==-1) {
+                 JOptionPane.showMessageDialog(this, "No se pudo guardar la película","error",JOptionPane.ERROR_MESSAGE);
+             }
+             cargarDatos();
+         }
+     }
      private void registrarDevolucion(){
          if (pestanas.getSelectedIndex()!=2) {
              JOptionPane.showMessageDialog(this, "Las devoluciones se registran en la pestaña Alquileres");
@@ -417,9 +442,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         mniAcercaDe = new javax.swing.JMenuItem();
 
         popNuevo.setText("Nuevo...");
+        popNuevo.addActionListener(this::popNuevoActionPerformed);
         popupTabla.add(popNuevo);
 
         popEditar.setText("Editar...");
+        popEditar.addActionListener(this::popEditarActionPerformed);
         popupTabla.add(popEditar);
         popupTabla.add(jSeparator3);
 
@@ -597,10 +624,12 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         mniNuevo.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_N, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         mniNuevo.setText("Nuevo…");
+        mniNuevo.addActionListener(this::mniNuevoActionPerformed);
         mnEdicion.add(mniNuevo);
 
         mniEditar.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_E, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         mniEditar.setText("Editar…");
+        mniEditar.addActionListener(this::mniEditarActionPerformed);
         mnEdicion.add(mniEditar);
 
         mniEliminar.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_DELETE, 0));
@@ -722,6 +751,22 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             cargarDetalle();
         }
     }//GEN-LAST:event_btnEditarValoracionActionPerformed
+
+    private void mniNuevoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniNuevoActionPerformed
+       nuevoRegistro();
+    }//GEN-LAST:event_mniNuevoActionPerformed
+
+    private void mniEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniEditarActionPerformed
+     editarSeleccionado();
+    }//GEN-LAST:event_mniEditarActionPerformed
+
+    private void popNuevoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_popNuevoActionPerformed
+     nuevoRegistro();
+    }//GEN-LAST:event_popNuevoActionPerformed
+
+    private void popEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_popEditarActionPerformed
+        editarSeleccionado();
+    }//GEN-LAST:event_popEditarActionPerformed
 
     /**
      * @param args the command line arguments
