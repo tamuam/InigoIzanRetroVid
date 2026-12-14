@@ -75,8 +75,8 @@ public class AlquilerDAO {
                
                 String sqlSocio = "select vip from socio where id = ?";
                 String sqlCNT = "select count(*) from alquiler where socio_id = ? and fecha_devolucion is null";
-                String sqlPeli = "select copias_disponibles from pelicula where id = ?";
-                String sqlResta = "update pelicula set copias_disponibles = copias_disponibles - 1 where id = ?";
+                String sqlPeli = "select p.copias -(select count(*)from alquiler where pelicula_id = p.id and fecha_devolucion is null) as disponibles from pelicula p where p.id = ? ";
+              
                 
             if (!(fechaPre.isBefore(fechaAlq))) {
                 String sql = "insert into alquiler (socio_id, pelicula_id, fecha_alquiler, fecha_prevista, fecha_devolucion) values (?, ?, ?, ?, ?)";
@@ -110,7 +110,7 @@ public class AlquilerDAO {
                 try (PreparedStatement psPeli = c.prepareStatement(sqlPeli)) {
                     psPeli.setInt(1, a.getPeliculaId());
                     try (ResultSet rs = psPeli.executeQuery()) {
-                        if (!rs.next() || rs.getInt("copias_disponibles") <= 0) {
+                        if (!rs.next() || rs.getInt("disponibles") <= 0) {
                             return id;
                         }
                     }
@@ -130,10 +130,7 @@ public class AlquilerDAO {
                                 a.setId(id);
                             }
                         }
-                        try (PreparedStatement psUpd = c.prepareStatement(sqlResta)) {
-                            psUpd.setInt(1, a.getPeliculaId());
-                            psUpd.executeUpdate();
-                        }
+                      
                     }
                     return id;
                 } catch (Exception e) {
